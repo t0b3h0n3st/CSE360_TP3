@@ -29,7 +29,7 @@ import javafx.scene.control.ButtonType;
 public class ControllerViewLesson {
 	private static Database database = applicationMain.FoundationsMain.database;
 	
-	// Prevent multiple Gemini requests from running at the same time.
+	// Prevent multiple Groq requests from running at the same time.
     private static boolean aiRequestInProgress = false;
 
 	
@@ -73,11 +73,11 @@ public class ControllerViewLesson {
 	    // Mark the AI request as running.
 	    aiRequestInProgress = true;
 
-	    // Run Gemini in a background thread so the JavaFX UI does not freeze.
+	    // Run Groq in a background thread so the JavaFX UI does not freeze.
 	    Thread aiThread = new Thread(() -> {
 
 	        String suggestion =
-	                GeminiService.refineLessonWithAI(originalText);
+	                GroqService.refineLessonWithAI(originalText);
 
 	        // Return to the JavaFX Application Thread before updating the UI.
 	        javafx.application.Platform.runLater(() -> {
