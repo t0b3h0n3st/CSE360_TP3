@@ -67,7 +67,7 @@ public class ControllerMultipleRoleDispatch {
 		// See if contributorRole
 		} else if (role.compareTo("Contributor") == 0) {
 
-			// It is contributorRole Role
+			// It is Contributor Role
 			guiContributor.ViewContributorHome.displayContributorHome(
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theStage, 
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theUser);
@@ -75,12 +75,22 @@ public class ControllerMultipleRoleDispatch {
 		// See if curatorRole
 		} else if (role.compareTo("Curator") == 0) {
 			
-			// It is Role 2 Role
+			// It is Curator Role
 			guiCurator.ViewCuratorHome.displayCuratorHome(
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theStage, 
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theUser);
+		
+		// [TP3 : Viewer Implementation - Harrison]
+		// See if viewerRole
+		} else if (role.compareTo("Viewer") == 0) {
 			
-		} else {
+			// It is Viewer Role
+			guiViewer.ViewViewerHome.displayViewerHome(
+					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theStage, 
+					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theUser);
+		}
+		
+		else {
 			// Invalid role
 			System.out.println("*** ERROR *** GUIMultipleRoleDispatch was asked to dispatch to " +
 					"a role, " + role + ", that is not supported!");

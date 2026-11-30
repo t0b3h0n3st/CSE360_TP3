@@ -1,10 +1,9 @@
 package guiViewLesson;
 
-import java.util.Optional;
+import java.util.Optional;	
 
 import database.Database;
 import entityClasses.LessonsLearned;
-import entityClasses.Category;
 import entityClasses.Category;
 import entityClasses.User;
 import guiCreateLesson.ModelCreateLesson;

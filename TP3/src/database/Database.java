@@ -901,7 +901,7 @@ public class Database {
 	public List<User> getUserAccountsList () {
         List<User> userAccountsList = new ArrayList<User>();
         String query = "SELECT userName, password, firstName, middleName, lastName, "
-                + "preferredFirstName, emailAddress, adminRole, contributorRole, curatorRole FROM userDB";
+                + "preferredFirstName, emailAddress, adminRole, contributorRole, curatorRole, viewerRole FROM userDB";
         try (PreparedStatement pstmt = connection.prepareStatement(query)) {
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
@@ -915,7 +915,8 @@ public class Database {
                         rs.getString("emailAddress"),
                         rs.getBoolean("adminRole"),
                         rs.getBoolean("contributorRole"),
-                        rs.getBoolean("curatorRole"));
+                        rs.getBoolean("curatorRole"),
+                        rs.getBoolean("viewerRole")); // [TP3 viewer role implementation - harrison]
                 userAccountsList.add(user);
             }
         }catch (SQLException e) {
@@ -1004,6 +1005,32 @@ public class Database {
 		return false;
 	}
 	
+	/*******
+	 * <p> Method: boolean loginViewer(User user) </p>
+	 * 
+	 * <p> Description: Check to see that a user with the specified username, password, and role
+	 * 		is the same as a row in the table for the username, password, and role. </p>
+	 * 
+	 * @param user specifies the specific user that should be logged in playing the Viewer role.
+	 * 
+	 * @return true if the specified user has been logged in as an Viewer else false.
+	 * 
+	 */
+	// Validates a reviewer user's login credentials.
+	public boolean loginViewer(User user) {
+		String query = "SELECT * FROM userDB WHERE userName = ? AND password = ? AND "
+				+ "viewerRole = TRUE";
+		try (PreparedStatement pstmt = connection.prepareStatement(query)) {
+			pstmt.setString(1, user.getUserName());
+			pstmt.setString(2, user.getPassword());
+			ResultSet rs = pstmt.executeQuery();
+			return rs.next();
+		} catch  (SQLException e) {
+		       e.printStackTrace();
+		}
+		return false;
+	}
+	
 	
 	/*******
 	 * <p> Method: boolean doesUserExist(User user) </p>
@@ -1050,6 +1077,7 @@ public class Database {
 		if (user.getAdminRole()) numberOfRoles++;
 		if (user.getContributorRole()) numberOfRoles++;
 		if (user.getCuratorRole()) numberOfRoles++;
+		if (user.getViewerRole()) numberOfRoles++; // added in for TP3 Viewer Implementation ! 
 		return numberOfRoles;
 	}	
 
@@ -1617,6 +1645,7 @@ public class Database {
 	    	currentAdminRole = rs.getBoolean("adminRole");
 	    	currentContributorRole = rs.getBoolean("contributorRole");
 	    	currentCuratorRole = rs.getBoolean("curatorRole");
+	    	currentViewerRole = rs.getBoolean("viewerRole");
 	    	currentIsOneTimePassword = rs.getBoolean("isOneTimePassword");
 			return true;
 	    } catch (SQLException e) {
@@ -1645,6 +1674,10 @@ public class Database {
 	/*
 	 * [HARRISON] this is for the add/remove roles. changed the value to be equal to "Contributor" and "Curator", since that's what they will be named
 	 * in the performAdd / performRemove role methods. (theAddRole)
+	 */
+	
+	/*
+	 * [TP3] this is another main method in the database to change for viewer role implementation.
 	 */
 	public boolean updateUserRole(String username, String role, String value) {
 		if (role.compareTo("Admin") == 0) {
@@ -1687,6 +1720,23 @@ public class Database {
 					currentCuratorRole = true;
 				else
 					currentCuratorRole = false;
+				return true;
+			} catch (SQLException e) {
+				return false;
+			}
+		}
+		
+		// [TP3 Viewer Implementation : Harrison]
+		if (role.compareTo("Viewer") == 0) {
+			String query = "UPDATE userDB SET viewerRole = ? WHERE username = ?";
+			try (PreparedStatement pstmt = connection.prepareStatement(query)) {
+				pstmt.setString(1, value);
+				pstmt.setString(2, username);
+				pstmt.executeUpdate();
+				if (value.compareTo("true") == 0)
+					currentViewerRole = true;
+				else
+					currentViewerRole = false;
 				return true;
 			} catch (SQLException e) {
 				return false;
@@ -1737,6 +1787,7 @@ public class Database {
 		currentAdminRole = false;
 		currentContributorRole = false;
 		currentCuratorRole = false;
+		currentViewerRole = false;
 		currentIsOneTimePassword = false;
 	}
 
@@ -1810,9 +1861,9 @@ public class Database {
 	/*******
 	 * <p> Method: boolean getCurrentContributorRole() </p>
 	 * 
-	 * <p> Description: Get the current user's Student role attribute.</p>
+	 * <p> Description: Get the current user's Contributor role attribute.</p>
 	 * 
-	 * @return true if this user plays a Student role, else false
+	 * @return true if this user plays a Contributor role, else false
 	 *  
 	 */
 	public boolean getCurrentContributorRole() { return currentContributorRole;};
@@ -1821,12 +1872,22 @@ public class Database {
 	/*******
 	 * <p> Method: boolean getCurrentCuratorRole() </p>
 	 * 
-	 * <p> Description: Get the current user's Reviewer role attribute.</p>
+	 * <p> Description: Get the current user's Curator role attribute.</p>
 	 * 
-	 * @return true if this user plays a Reviewer role, else false
+	 * @return true if this user plays a Curator role, else false
 	 *  
 	 */
 	public boolean getCurrentCuratorRole() { return currentCuratorRole;};
+	
+	/*******
+	 * <p> Method: boolean getCurrentViewerRole() </p>
+	 * 
+	 * <p> Description: Get the current user's Viewer role attribute.</p>
+	 * 
+	 * @return true if this user plays a Viewer role, else false
+	 *  
+	 */
+	public boolean getCurrentViewerRole() { return currentViewerRole;};
 
 	
 	/*******

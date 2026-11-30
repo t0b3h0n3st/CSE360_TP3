@@ -24,6 +24,7 @@ import entityClasses.LessonsLearned;
 import entityClasses.LessonsLearnedCollection;
 import entityClasses.User;
 import javafx.scene.control.TextArea;
+import guiMultipleRoleDispatch.ViewMultipleRoleDispatch;
 
 /**
  * <p> Title: ViewLessonsHome </p>
@@ -46,6 +47,7 @@ public class ViewLessonsHome {
 	
 	// IMPORTANT VARIABLES FROM OTHER CLASSES:
 	protected static User theUser;
+	protected static String currentRole; // handles multi-roled users.
 	protected static ViewLessonsHome theView;
 	private static Database theDatabase = applicationMain.FoundationsMain.database;
 	
@@ -97,23 +99,62 @@ public class ViewLessonsHome {
 		
 		LessonsLearnedCollection lessonsCollection;
 		
+		// DETERMINE WHICH IS THE ACTIVE ROLE (fixes issues with multi-roled users)
+		if (theDatabase.getNumberOfRoles(user) > 1) {
+			// gets the current role from whatever they selected in the combo box :
+			currentRole = ViewMultipleRoleDispatch.combobox_SelectRole.getValue();
+		// only a single role : 
+		} else {
+			if (theDatabase.isCurator(theUser.getUserName())) {
+				currentRole = "Curator";
+			}
+			else if (theDatabase.isViewer(theUser.getUserName())) {
+				currentRole = "Viewer";
+			}
+			else if (theDatabase.isContributor(theUser.getUserName())) {
+				currentRole = "Contributor";
+			}
+		}
+		
 		// USER IS A CURATOR:
-		if (theDatabase.isCurator(theUser.getUserName())) {
+		if ("Curator".equals(currentRole)) {
 			// MAKE THE CORRESPONDING BUTTONS VISIBLE / NOT :
 			createButton.setVisible(false); // [ANGEL] 
 			lockLessonButton.setVisible(true); // [IVAN]
+			deleteButton.setVisible(true);
 			
 			// IF CURATOR : RETRIEVE ALL LESSONS, regardless of author name.
 		    lessonsCollection = theDatabase.getAllLessons();
 		}
-		// USER IS NOT A CURATOR (CONTRIBUTOR as of TP2)
-		else {
+		
+		// [TP3 Implementation - limited access for Viewers]
+		// USER IS A VIEWER : 
+		else if("Viewer".equals(currentRole)) {
+			
+			// ACCESS CONTROL :
+			// - viewers can only **view** lessons.
+			createButton.setVisible(false);
+			lockLessonButton.setVisible(false);
+			deleteButton.setVisible(false);
+			
+			// IF VIEWER : RETRIEVE ALL LESSONS, regardless of author name.
+			lessonsCollection = theDatabase.getAllLessons();
+		}
+		
+		// USER IS A CONTRIBUTOR
+		else if ("Contributor".equals(currentRole)) {
 			// MAKE THE CORRESPONDING BUTTONS VISIBLE / NOT :
 			createButton.setVisible(true);
 			lockLessonButton.setVisible(false);
+			deleteButton.setVisible(true);
 			
 			// RETRIEVE LESSON COLLECTION BASED ON THE AUTHOR: (since contributors can only see their own work, the contributor name):
 		    lessonsCollection = theDatabase.getLessonByAuthor(theUser.getUserName());
+		}
+		
+		// safety net, but realistically this should not ever get to this point, since only the roles above can access this page.
+		else {
+			lessonsCollection = new LessonsLearnedCollection();
 		}
 		
 		// Fill the list with the corresponding lessonCollection list. it will either be all or by author.
@@ -128,8 +169,8 @@ public class ViewLessonsHome {
 		// if the list view is empty (user has not created anything), prompt a message:
 		if (list.getItems().isEmpty()) {
 			
-			// [HARRISON] added this nice condition : will display a different helpful message to curators vs contributor if lessons list is empty.
-			if (theDatabase.isCurator(theUser.getUserName())) {
+			// [HARRISON] added this nice condition : will display a different helpful message to curators & viewers vs contributor if lessons list is empty.
+			if (!"Contributor".equals(currentRole)) {
 				message.setText("No contributor has created a lesson yet, so there are no lessons to view.");
 			}
 			else {
@@ -220,7 +261,7 @@ public class ViewLessonsHome {
 			String row = String.format("%s / %s", title, category);
 			
 			// UI update: include author names if it's a curator. no need for contributors, since they can only see their own.
-			if (theDatabase.isCurator(theUser.getUserName())) {
+			if (!"Contributor".equals(currentRole)) {
 				row += String.format(" / by %s", lessonsList.get(i).getAuthor());
 			}
 			row += String.format(" (ID: %s)", id);

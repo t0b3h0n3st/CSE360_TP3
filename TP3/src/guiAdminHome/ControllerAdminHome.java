@@ -88,7 +88,7 @@ public class ControllerAdminHome {
 		}
 		
 		// Inform the user that the invitation has been sent and display the invitation code
-		String theSelectedRole = (String) ViewAdminHome.combobox_SelectRole.getValue(); // this is either "Admin", "Contributor", or "Curator"
+		String theSelectedRole = (String) ViewAdminHome.combobox_SelectRole.getValue(); // this is either "Admin", "Contributor", "Curator", or "Viewer"
 		String invitationCode = theDatabase.generateInvitationCode(emailAddress,
 				theSelectedRole);
 		String msg = "Code: " + invitationCode + " for role " + theSelectedRole + 
@@ -268,6 +268,7 @@ public class ControllerAdminHome {
         // [HARRISON]: edited so it uses the correct role names: 
         if (u.getContributorRole()) roles.append("Contributor, ");
         if(u.getCuratorRole()) roles.append("Curator, ");
+        if(u.getViewerRole()) roles.append("Viewer, ");
         if(roles.length() == 0) return "None";
         return roles.substring(0, roles.length() -2);
     }

@@ -55,7 +55,7 @@ public class ViewMultipleRoleDispatch {
 	// GUI Area 2: This area consists of a label to ask the user what roles to place, a ComboBox 
 	// so the user can select the role, and a button to perform that role.
 	private static Label label_WhichRole = new Label("Which role do you wish to play:");
-	protected static ComboBox <String> combobox_SelectRole = new ComboBox <String>();
+	public static ComboBox <String> combobox_SelectRole = new ComboBox <String>();
 	private static Button button_PerformRole = new Button("Perform Role");		
 	
 	// This is a separator and it is used to partition the GUI for various tasks
@@ -114,6 +114,7 @@ public class ViewMultipleRoleDispatch {
 		if (theDatabase.getCurrentAdminRole()) list.add("Admin");
 		if (theDatabase.getCurrentContributorRole()) list.add("Contributor");
 		if (theDatabase.getCurrentCuratorRole()) list.add("Curator");
+		if (theDatabase.getCurrentViewerRole()) list.add("Viewer");
 		combobox_SelectRole.setItems(FXCollections.observableArrayList(list));
 
 		// Populate the dynamic aspects of the GUI with the data from the user and the current

@@ -89,7 +89,7 @@ public class ViewAdminHome {
 	protected static Label label_InvitationEmailAddress = new Label("Email Address");
 	protected static TextField text_InvitationEmailAddress = new TextField();
 	protected static ComboBox <String> combobox_SelectRole = new ComboBox <String>();
-	protected static String [] roles = {"Admin", "Contributor", "Curator"}; // [HARRISON] : changed combo box dropdown to show correct names
+	protected static String [] roles = {"Admin", "Contributor", "Curator", "Viewer"}; // [HARRISON TP3] : added Viewer Role to the roles you can invite.
 	protected static Button button_SendInvitation = new Button("Send Invitation");
 	protected static Alert alertEmailError = new Alert(AlertType.INFORMATION);
 	protected static Alert alertEmailSent = new Alert(AlertType.INFORMATION);

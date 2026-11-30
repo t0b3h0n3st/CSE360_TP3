@@ -138,7 +138,7 @@ public class ControllerUserLogin {
     			theDatabase.getCurrentMiddleName(), theDatabase.getCurrentLastName(), 
     			theDatabase.getCurrentPreferredFirstName(), theDatabase.getCurrentEmailAddress(), 
     			theDatabase.getCurrentAdminRole(), 
-    			theDatabase.getCurrentContributorRole(), theDatabase.getCurrentCuratorRole());
+    			theDatabase.getCurrentContributorRole(), theDatabase.getCurrentCuratorRole(), theDatabase.getCurrentViewerRole());
     	  	
     	// See which home page dispatch to use
 		int numberOfRoles = theDatabase.getNumberOfRoles(user);		
@@ -146,7 +146,7 @@ public class ControllerUserLogin {
 		if (numberOfRoles == 1) {
 			// Single Account Home Page - The user has no choice here
 			
-			// Admin role
+			// Admin : 
 	    		if (user.getAdminRole()) {
 				loginResult = theDatabase.loginAdmin(user);
 				if (loginResult) {
@@ -161,18 +161,30 @@ public class ControllerUserLogin {
 						guiAdminHome.ViewAdminHome.displayAdminHome(theStage, user);
 					}
 				}
+			
+			// Contributor : 
 			} else if (user.getContributorRole()) {
 				loginResult = theDatabase.loginContributor(user);
 				if (loginResult) {
 					guiContributor.ViewContributorHome.displayContributorHome(theStage, user);
 				}
+				
+			// Curator : 
 			} else if (user.getCuratorRole()) {
 				loginResult = theDatabase.loginCurator(user);
 				if (loginResult) {
 					guiCurator.ViewCuratorHome.displayCuratorHome(theStage, user);
 				}
-				// Other roles
-			} else {
+				
+			// CRUCIAL PART FOR TP3 : direct the user to the Viewer Home Page.
+			// Viewer : 
+			} else if (user.getViewerRole()) {
+				loginResult = theDatabase.loginViewer(user);
+				if (loginResult) {
+					guiViewer.ViewViewerHome.displayViewerHome(theStage, user);
+				}
+			}
+			else {
 				System.out.println("***** UserLogin goToUserHome request has an invalid role");
 			}
 		} else if (numberOfRoles > 1) {

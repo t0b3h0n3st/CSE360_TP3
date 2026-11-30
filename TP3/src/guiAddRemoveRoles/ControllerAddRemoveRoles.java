@@ -136,6 +136,9 @@ public class ControllerAddRemoveRoles {
 			ViewAddRemoveRoles.addList.add("Contributor");
 		if (!theDatabase.getCurrentCuratorRole())
 			ViewAddRemoveRoles.addList.add("Curator");
+		// [TP3 Viewer Role Implementation - Harrison]
+		if (!theDatabase.getCurrentViewerRole())
+			ViewAddRemoveRoles.addList.add("Viewer");
 
 		// Create the list of roles that could be removed for the currently selected user (e.g., Do
 		// not show a role to remove that the user does not have!)
@@ -152,6 +155,9 @@ public class ControllerAddRemoveRoles {
 			ViewAddRemoveRoles.removeList.add("Contributor");
 		if (theDatabase.getCurrentCuratorRole())
 			ViewAddRemoveRoles.removeList.add("Curator");
+		// [TP3 Viewer Role Implementation - Harrison]
+		if (theDatabase.getCurrentViewerRole())
+			ViewAddRemoveRoles.removeList.add("Viewer");
 		
 		// Create the list or roles that the user currently has with proper use of a comma between
 		// items
@@ -181,6 +187,17 @@ public class ControllerAddRemoveRoles {
 				theCurrentRoles += ", Curator"; 
 			else {
 				theCurrentRoles += "Curator";
+				notTheFirst = true;
+			}
+		}
+		
+		// [TP3 Viewer Role Implementation - Harrison]
+		// Viewer Role
+		if (theDatabase.getCurrentViewerRole()) {
+			if (notTheFirst)
+				theCurrentRoles += ", Viewer"; 
+			else {
+				theCurrentRoles += "Viewer";
 				notTheFirst = true;
 			}
 		}

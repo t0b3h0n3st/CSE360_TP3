@@ -142,7 +142,7 @@ public class ViewNewAccount {
 		text_Password2.setText("");
 		
 		// Fetch the role for this user
-		theRole = theDatabase.getRoleGivenAnInvitationCode(theInvitationCode); // will either be "Admin" "Contributor" or "Curator"
+		theRole = theDatabase.getRoleGivenAnInvitationCode(theInvitationCode); // will either be "Admin" "Contributor" "Curator" or "Viewer"
 		
 		if (theRole.length() == 0) {// If there is an issue with the invitation code, display a
 			alertInvitationCodeIsInvalid.showAndWait();	// dialog box saying that are when it it

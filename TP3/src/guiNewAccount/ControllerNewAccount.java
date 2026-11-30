@@ -125,15 +125,20 @@ public class ControllerNewAccount {
 			// information provided in the invitation
 			if (ViewNewAccount.theRole.compareTo("Admin") == 0) {
 				roleCode = 1;
-				user = new User(username, password, "", "", "", "", "", true, false, false);
+				user = new User(username, password, "", "", "", "", "", true, false, false, false);
 				
 			// [HARRISON]: changed this to check for the proper role name
 			} else if (ViewNewAccount.theRole.compareTo("Contributor") == 0) {
 				roleCode = 2;
-				user = new User(username, password, "", "", "", "", "", false, true, false);
+				user = new User(username, password, "", "", "", "", "", false, true, false, false);
 			} else if (ViewNewAccount.theRole.compareTo("Curator") == 0) {
 				roleCode = 3;
-				user = new User(username, password, "", "", "", "", "", false, false, true);
+				user = new User(username, password, "", "", "", "", "", false, false, true, false);
+			
+			// [TP3 Viewer Implementation - Harrison]
+			} else if (ViewNewAccount.theRole.compareTo("Viewer") == 0) {
+				roleCode = 4;
+				user = new User(username, password, "", "", "", "", "", false, false, false, true);
 			} else {
 				System.out.println(
 						"**** Trying to create a New Account for a role that does not exist!");
@@ -142,7 +147,7 @@ public class ControllerNewAccount {
 			
 			// Unlike the FirstAdmin, we know the email address, so set that into the user as well.
         	user.setEmailAddress(ViewNewAccount.emailAddress);
-
+        	
         	// Inform the system about which role will be played
 			applicationMain.FoundationsMain.activeHomePage = roleCode;
 			

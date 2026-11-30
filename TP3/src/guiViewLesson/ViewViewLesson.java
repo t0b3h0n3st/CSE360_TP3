@@ -6,6 +6,7 @@ import entityClasses.Category;
 import entityClasses.LessonsLearned;
 import guiLessonsHome.ControllerLessonsHome;
 import guiLessonsHome.ViewLessonsHome;
+import guiMultipleRoleDispatch.ViewMultipleRoleDispatch;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -44,6 +45,7 @@ public class ViewViewLesson {
 	
 	// IMPORTANT VARIABLES FROM OTHER CLASSES:
 	protected static User theUser;
+	protected static String currentRole;
 	protected static ViewViewLesson theView;
 	private static Database theDatabase = applicationMain.FoundationsMain.database;
 	protected static LessonsLearned theLesson;
@@ -120,9 +122,27 @@ public class ViewViewLesson {
 		boolean curatorView = activeRole == 3 && theDatabase.isCurator(currentUser);
 		statisticsButton.setVisible(curatorView || (activeRole == 2 && theDatabase.isContributor(currentUser)));
 		statisticsButton.setOnAction(event -> guiStatistics.ViewStatistics.show(ps, user, lesson, curatorView));
-
+		
+		
+		// DETERMINE WHICH IS THE ACTIVE ROLE (fixes issues with multi-roled users)
+				if (theDatabase.getNumberOfRoles(user) > 1) {
+					// gets the current role from whatever they selected in the combo box :
+					currentRole = ViewMultipleRoleDispatch.combobox_SelectRole.getValue();
+				// only a single role : 
+				} else {
+					if (theDatabase.isCurator(theUser.getUserName())) {
+						currentRole = "Curator";
+					}
+					else if (theDatabase.isViewer(theUser.getUserName())) {
+						currentRole = "Viewer";
+					}
+					else if (theDatabase.isContributor(theUser.getUserName())) {
+						currentRole = "Contributor";
+					}
+				}
+				
 		//TP2: This checks to see if the role is curator or not
-				if (theDatabase.isCurator(currentUser)) {
+				if ("Curator".equals(currentRole)) {
 			        lockTitleButton.setVisible(true);
 			        lockDescriptionButton.setVisible(true);
 			        
@@ -160,7 +180,7 @@ public class ViewViewLesson {
 				if (lesson.getIsTitleLocked()) {
 					 // DEBUGGING: System.out.println("Title is locked");
 					 ViewViewLesson.lockTitleButton.setText("Unlock Title");
-					 if (!theDatabase.isCurator(theUser.getUserName())) // makes it so that the curators can still fields that they locked.
+					 if (!"Curator".equals(currentRole)) // makes it so that the curators can still fields that they locked.
 						 titleText.setEditable(false);
 				} else {
 					// DEBUGGING: System.out.println("Title is not locked");
@@ -172,12 +192,31 @@ public class ViewViewLesson {
 				if (lesson.getIsDescriptionLocked()) {
 					System.out.println("Description is locked");
 					lockDescriptionButton.setText("Unlock Description");
-					if (!theDatabase.isCurator(theUser.getUserName())) 
+					if (!"Curator".equals(currentRole)) 
 						lessonText.setEditable(false);
 				} else {
 					System.out.println("Description is not locked");
 					lockDescriptionButton.setText("Lock Description");
 					lessonText.setEditable(true);
+				}
+				
+				// REGARDLESS of whether the features are locked/unlocked, viewers should not have editing ability.
+				if (currentRole.equals("Viewer")) {
+					titleText.setEditable(false);
+					lessonText.setEditable(false);  
+					experienceButton.setVisible(false); // viewers shouldnt see experience button probably(?)
+					saveButton.setVisible(false); // viewers should not see a save button, since they cannot edit anything.
+					
+					// dont allow the Viewer to change the Category combo box.
+					category.setMouseTransparent(true);
+					category.setFocusTraversable(false); 
+				}
+				
+				 // other roles can modify the category regardless. (there is no lock feature implemented for this)
+				else {
+					category.setMouseTransparent(false);
+					category.setFocusTraversable(true); 
+					saveButton.setVisible(true);
 				}
 		
 		// show the Stage: 
