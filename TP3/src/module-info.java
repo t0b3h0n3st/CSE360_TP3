@@ -6,6 +6,7 @@ module FoundationsF26 {
 	requires java.sql;
 	requires javafx.graphics;
 	requires java.desktop;
+	requires java.net.http;
 	
 	opens applicationMain to javafx.graphics, javafx.fxml;
 }

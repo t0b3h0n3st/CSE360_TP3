@@ -76,11 +76,18 @@ public class ViewLessonsHome {
 	protected static Alert deleteConfirm = new Alert(AlertType.CONFIRMATION, "", ButtonType.YES, ButtonType.NO);
 	protected static Alert viewAlert = new Alert(AlertType.INFORMATION);
 	
+	//[IVAN]TP3:
+	protected static Button searchTermsButton = new Button("Search Terms");
+	protected static Alert apiAlert = new Alert(AlertType.INFORMATION);
+	
+	protected static TextField searchFilter = new TextField();
+	
+	
 //	protected static Button logoutButton = new Button("Logout");
 //	protected static Button quitButton = new Button("Quit");
 	
 	// LIST VIEW (TEMPORARY FOR NOW):
-	protected static ListView<String> list = new ListView<String>(); 
+	protected static ListView<String> list = new ListView<String>();
 	
 	/**
 	 * Displays the Lessons Learned Home page. The list is refreshed with the current user's
@@ -123,6 +130,10 @@ public class ViewLessonsHome {
 			lockLessonButton.setVisible(true); // [IVAN]
 			deleteButton.setVisible(true);
 			
+			//TP3
+			searchTermsButton.setVisible(true); // [IVAN]
+			
+			
 			// IF CURATOR : RETRIEVE ALL LESSONS, regardless of author name.
 		    lessonsCollection = theDatabase.getAllLessons();
 		}
@@ -147,6 +158,10 @@ public class ViewLessonsHome {
 			createButton.setVisible(true);
 			lockLessonButton.setVisible(false);
 			deleteButton.setVisible(true);
+			
+			
+			//TP3
+			searchTermsButton.setVisible(false); // [IVAN]
 			
 			// RETRIEVE LESSON COLLECTION BASED ON THE AUTHOR: (since contributors can only see their own work, the contributor name):
 		    lessonsCollection = theDatabase.getLessonByAuthor(theUser.getUserName());
@@ -201,7 +216,9 @@ public class ViewLessonsHome {
     	setupButtonUI(createButton, "Dialog", 18, 150, Pos.CENTER, 25, 120);
     	setupButtonUI(viewButton, "Dialog", 18, 150, Pos.CENTER, 200, 120);
     	setupButtonUI(deleteButton, "Dialog", 18, 150, Pos.CENTER, 375, 120);
-    	setupButtonUI(lockLessonButton, "Dialog", 18, 150, Pos.CENTER, 550, 120);
+    	setupButtonUI(lockLessonButton, "Dialog", 18, 150, Pos.CENTER, 25, 120);
+    	//TP3
+    	setupButtonUI(searchTermsButton, "Dialog", 18, 150, Pos.CENTER, 575, 450);
     	
     	// bottom buttons: 
     	setupButtonUI(returnButton, "Dialog", 18, 200, Pos.CENTER, 20, 540);
@@ -231,6 +248,11 @@ public class ViewLessonsHome {
     	deleteButton.setOnAction((_) -> {ControllerLessonsHome.performDeletion();}); // DELETE BUTTON:
     	lockLessonButton.setOnAction((_) -> {ControllerLessonsHome.performLessonLock();}); // Lock Button:
     	returnButton.setOnAction((_) -> {ControllerLessonsHome.performReturn(); }); // RETURN TO HOME:
+    	searchTermsButton.setOnAction((_) -> {ControllerLessonsHome.goToSearchTerms(theStage, theUser); }); // CREATE SEARCH TERMS:
+    	//LIST FILTER
+    	setupTextWidget(searchFilter, 550, 120, "Arial", 18, 245, Pos.BASELINE_LEFT, true);
+	 
+    	searchFilter.setOnAction((_) -> {ControllerLessonsHome.filterList(list);});
     	
     	// LIST VIEW LISTENER:
     	// not too sure exactly - but it basically observes whenever there is a click on the list view
@@ -239,7 +261,8 @@ public class ViewLessonsHome {
     	});
 
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
-    	theRootPane.getChildren().addAll(topLabel, createButton, viewButton, lockLessonButton, deleteButton, returnButton, userLabel, message, list);
+    	theRootPane.getChildren().addAll(topLabel, createButton, viewButton, lockLessonButton, deleteButton, 
+    			returnButton, userLabel, message, list, searchTermsButton, searchFilter);
 	}
 	
 	/**
@@ -320,6 +343,20 @@ public class ViewLessonsHome {
 		t.setLayoutY(y);		
 		t.setEditable(e);
 	}	
+	
+	/*
+	 * Private local method to initialize the standard attribute fields for a text field
+	 */
+	static private void setupTextWidget(TextField t, double x, double y, String ff, double f, double w, 
+			Pos p, boolean e){
+		t.setFont(Font.font(ff, f));	// The font face and the font size
+		t.setMinWidth(w);
+		t.setMaxWidth(w);
+		t.setAlignment(p);
+		t.setLayoutX(x);
+		t.setLayoutY(y);		
+		t.setEditable(e);
+	}
 	
 	
 }

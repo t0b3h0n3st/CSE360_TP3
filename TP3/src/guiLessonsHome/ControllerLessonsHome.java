@@ -4,15 +4,23 @@ import guiContributor.ViewContributorHome;
 import guiCurator.ViewCuratorHome;
 import guiCreateLesson.ViewCreateLesson;
 import guiDeleteUser.ViewDeleteUser;
+import guiSearchTerms.ViewSearchTerms;
 import guiViewLesson.ViewViewLesson;
 
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import database.Database;
 import entityClasses.User;
 import entityClasses.LessonsLearned;
+import entityClasses.LessonsLearnedCollection;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ListView;
 import javafx.stage.Stage;
+
+
 
 
 /**
@@ -29,6 +37,7 @@ import javafx.stage.Stage;
  */
 public class ControllerLessonsHome {
 	private static Database database = applicationMain.FoundationsMain.database;
+	
 	
 	/**
 	 * Navigates to the Create Lesson page.
@@ -92,7 +101,7 @@ public class ControllerLessonsHome {
 				LessonsLearned lesson = database.getLessonByID(id);
 				
 				if(lesson.getIsLessonLocked() || lesson.getIsTitleLocked() || lesson.getIsDescriptionLocked()) {
-					ViewLessonsHome.deleteAlert.setContentText("The lesson or a part of the esson is locked");
+					ViewLessonsHome.deleteAlert.setContentText("The lesson or a part of the lesson is locked");
 					ViewLessonsHome.deleteAlert.showAndWait();
 					
 					return;
@@ -215,5 +224,74 @@ public class ControllerLessonsHome {
 	        ViewContributorHome.displayContributorHome(
 	            ViewLessonsHome.theStage, ViewLessonsHome.theUser);
 	    }
+	}
+	
+	//THE FOLLOWING IS FOR TP3: 
+	/* -------
+	 * filterList() reads from text from searchFilter every time text is entered.
+	 * If it is null or empty, just display all users.
+	 * If there's a keyword, filter it by whether it contains that keyword or SearchTerm.
+	   -------*/
+	protected static void filterList(ListView<String> list) {
+		LessonsLearnedCollection lessonsCollection; 
+		lessonsCollection = database.getAllLessons();
+		
+		
+		String filterKey = ViewLessonsHome.searchFilter.getText();
+		if (filterKey == null || filterKey.isEmpty()) {
+			list.getItems().clear();
+			ViewLessonsHome.fillList(list, lessonsCollection.getLessons());
+			return;
+		}
+		
+		List<String> filtered = new ArrayList<String>(); // bugs when you use ListView and remove items, so better to use a arraylist.
+		
+		for (LessonsLearned lesson : lessonsCollection.getLessons()) {
+			boolean match = lesson.getLessonTitle().contains(filterKey);
+			System.out.println(match);
+
+		    List<String> terms = database.getSearchTermsByID(lesson.getLessonID());
+		    System.out.println(terms);
+
+		    if (!match && terms != null) {
+		        for (String term : terms) {
+		            if (term.contains(filterKey)) {
+		                match = true;
+		                break;
+		            }
+		        }
+		    }
+
+		    if (match) {
+		    	filtered.add(lesson.getLessonTitle() + " / " + lesson.getCategory() + " / by " 
+		    			+lesson.getAuthor() + " (ID: " + lesson.getLessonID() + ")");
+		    }
+		    System.out.println(match);
+		}
+		
+		list.getItems().setAll(filtered);
+		
+	}
+	
+	
+	protected static void goToSearchTerms(Stage theStage, User theUser) {
+		String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
+		
+		if (selectedRow == null) {
+			ViewLessonsHome.apiAlert.setHeaderText("Error.");
+			ViewLessonsHome.apiAlert.setContentText("You must first select a lesson in order to generate search terms.");
+			ViewLessonsHome.apiAlert.showAndWait();
+			return;
+		}
+		
+		// Rows in the form of "[title] (ID: [id])"
+				int start = selectedRow.lastIndexOf("(ID: ") + 5; // get the last index of the opening parantheses, then the int value is 5 indices more
+				int end = selectedRow.lastIndexOf(")"); // get the index of the last closing parantheses, we will not include this in the substring
+				int id = Integer.parseInt(selectedRow.substring(start, end)); // parse the substring which returns the ID value in a string (into an integer)
+				
+		
+		
+		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
+	
 	}
 }	

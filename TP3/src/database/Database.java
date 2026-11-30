@@ -537,11 +537,95 @@ public class Database {
 	 * [END OF TP2]
 	   ------------- */
 		
-	
-	/* -------------
-	 * [TP1 START]
-	   -------------*/
 		  
+		  //TP3 [Search Terms]
+		  /**
+		   * Removes the description lock from a lesson so that its author may edit the
+		   * description again.
+		   *
+		   * @param term a term of the lesson's title
+		   * @param id the ID of the lesson
+		   */
+		  
+		  public boolean addTerm(String term, int id) {
+			  String query = "INSERT INTO relatedSearchTerms (lessonID, searchTerm)" + "VALUES (?, ?) ";
+			// see if we can execute the query: 
+				try (PreparedStatement pstmt = connection.prepareStatement(query)) {
+					// set the right parameters safely using prepared statement: 
+					pstmt.setInt(1, id);
+					pstmt.setString(2, term);
+					
+					// execute the query:
+					return pstmt.executeUpdate() > 0;
+				}
+				catch (SQLException e) {
+					e.printStackTrace();
+					return false;
+				}
+		  }
+		  
+		  
+		  //Delete Search terms
+		  /**
+			 * Deletes the lesson with the given ID.
+			 *
+			 * @param term the key term of the lesson that wants to be deleted
+			 * @param lessonID the ID of the lesson of the key term to delete
+			 * @return {@code true} if exactly one row was deleted; {@code false} if no lesson has
+			 *         that ID or a database error occurs
+			 */
+			
+			public boolean deleteTerm(String term, int lessonID) {
+		        String deleteQuery = "DELETE FROM relatedSearchTerms WHERE searchTerm =? AND lessonID = ?";
+		        try (PreparedStatement pstmt = connection.prepareStatement(deleteQuery)) {
+		        	pstmt.setString(1, term);
+		            pstmt.setInt(2, lessonID);
+		            int numAffected = pstmt.executeUpdate(); // returns the number of rows affected, should be 1 because ID is unique.
+		            return numAffected == 1; // if it's not 1, it did not delete anything.
+		        } catch (SQLException e) {
+		            e.printStackTrace();
+		            return false; // database failure/external issues.
+		        }
+			}
+		  //Get all the Search Terms
+		  /**
+			 * Retrieves search terms by its associated lesson ID.
+			 *
+			 * @param id the unique ID of the lesson
+			 * @return the related search terms, or {@code null} if no lesson has that ID or a database
+			 *         error occurs
+			 */
+			
+			public List<String> getSearchTermsByID(int id) {
+				// select ALL rows that have that author's name:
+				String query = "SELECT searchTerm FROM relatedSearchTerms WHERE lessonID = ?";
+				
+				List<String> searchTerms = new ArrayList<>();
+
+				
+				// set up the query and eventually execute it:
+				try (PreparedStatement pstmt = connection.prepareStatement(query)) {
+					pstmt.setInt(1, id);
+					ResultSet rs = pstmt.executeQuery();
+					// once the query is executed, loop through the ResultSet
+					while (rs.next()) {
+					    searchTerms.add(rs.getString("searchTerm"));
+					}
+
+					if (searchTerms.isEmpty()) {
+					    return null;
+					}
+				}
+				catch (SQLException e) {
+					e.printStackTrace();
+					return null;
+				}
+				
+				return searchTerms;
+			}
+			
+		  
+	    
 	/** 
 	 * <p> Method: boolean isAdmin(String username)
 	 * <p> Description: This is a helper method used to check whether a given user is an admin.
@@ -687,6 +771,7 @@ public class Database {
         statement.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS isTitleLocked BOOL DEFAULT FALSE");
         statement.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS isDescriptionLocked BOOL DEFAULT FALSE");
         statement.execute("ALTER TABLE lessons ADD COLUMN IF NOT EXISTS isLessonLocked BOOL DEFAULT FALSE");
+        
 
 		// [HUICHANG CODE - EXPERIENCE INFORMATION: Additive migration: existing lessons remain unchanged; each attempt has its own row.
 		statement.execute("CREATE TABLE IF NOT EXISTS lesson_experiences ("
@@ -700,6 +785,15 @@ public class Database {
 				+ "lesson_id INT PRIMARY KEY REFERENCES lessons(id) ON DELETE CASCADE, "
 				+ "attempt_count INT NOT NULL, mean_elapsed DECIMAL(12,2) NOT NULL, "
 				+ "total_effort DECIMAL(30,2) NOT NULL, visible BOOLEAN NOT NULL DEFAULT FALSE)");
+		
+		
+		//[IVAN CODE - RELATED SEARCH TERMS]
+		
+		String relatedSearchTerms = "CREATE TABLE IF NOT EXISTS relatedSearchTerms (" 
+				+ "id INT AUTO_INCREMENT PRIMARY KEY,"
+				+ "lessonID INT NOT NULL,"
+				+ "searchTerm VARCHAR(255))";
+		statement.execute(relatedSearchTerms);
 		}
 
 /*******

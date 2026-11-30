@@ -1,11 +1,15 @@
 package applicationMain;	
 	
-import java.sql.SQLException;	
+import java.io.FileInputStream;
+import java.sql.SQLException;
+import java.util.Properties;
+
 import database.Database;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+
 
 /*******		
  * <p> Title: FoundationsMain Class </p>
@@ -88,6 +92,11 @@ public class FoundationsMain extends Application {
     /** Keeps track of which role's home page is currently active. Role 0 is the admin role number. */
 	public static int activeHomePage = 0;		// Which role's home page is currently active?
 												// Role 0 is the admin role number
+	
+	//For TP3
+	public static String llmApiKey = "";
+	
+	
 	@Override
 	public void start(Stage theStage) {
 		
@@ -96,6 +105,14 @@ public class FoundationsMain extends Application {
 			// Connect to the database
 			database.connectToDatabase();
 		} catch (SQLException e) {
+		    System.err.println("Database connection failed!");
+		    System.err.println("Message: " + e.getMessage());
+		    System.err.println("Error Code: " + e.getErrorCode());
+		    System.err.println("SQL State: " + e.getSQLState());
+
+		    e.printStackTrace();
+
+			
 			// If the connection request fails, it usually means some other app is using it
 			databaseInUse.setTitle("*** ERROR ***");
 			databaseInUse.setHeaderText("Database Is Already Being Used");
@@ -103,6 +120,16 @@ public class FoundationsMain extends Application {
 			databaseInUse.showAndWait();
 			System.exit(0);
 		}
+		
+		//TP3: Initializes the key for the AI
+		try {
+			Properties props = new Properties();
+			props.load(new FileInputStream("config.properties"));
+			llmApiKey = props.getProperty("groq.api.key", "").trim();
+		} catch (Exception ignore) {
+			llmApiKey = "";
+		}
+		
 		
 		// If the database is empty, no users have been established, so this user must be an admin
 		// user doing initial system startup activities and we need to set that admin's username
