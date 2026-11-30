@@ -7,6 +7,17 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * <p>Title: SearchTerms</p>
+ *
+ * <p>Description: Generates lesson search terms using the Groq AI API.
+ * A lesson title is submitted to the language model and the returned
+ * JSON response is parsed into a list of search terms that can later
+ * be stored in the database and used by the lesson search feature.</p>
+ *
+ * @author Ivan Salinas
+ * @version 1.0
+ */
 
 public class SearchTerms{
 	
@@ -26,7 +37,14 @@ public class SearchTerms{
 	        + "Return ONLY a JSON array.";
 
 	
-	//
+	/**
+	 * Generates search terms for a lesson title using the Groq AI API.
+	 *
+	 * @param title the title of the lesson
+	 * @return a list of generated search terms
+	 * @throws Exception if an error occurs while communicating with the API
+	 *         or processing the response
+	 */
 	    public List<String> generateTerms( String title) throws Exception {
 	        String prompt = "Lesson Title: " + title;
 
@@ -38,7 +56,14 @@ public class SearchTerms{
 	        return parseJsonStringArray(content);
 	    }
 
-	    //
+	    /**
+	     * Sends a request to the Groq API and returns the raw JSON response.
+	     *
+	     * @param prompt the user prompt supplied to the model
+	     * @return the raw JSON response from the API
+	     * @throws Exception if the request cannot be sent or the response
+	     *         cannot be received
+	     */
 	    
 	    private String callAI(String prompt) throws Exception {
 
@@ -77,7 +102,14 @@ public class SearchTerms{
 	        return response.body();
 	    }
 	    
-	    //
+	    /**
+	     * Extracts the assistant's response content from the JSON response
+	     * returned by the Groq API.
+	     *
+	     * @param json the raw JSON response
+	     * @return the extracted assistant message, or an empty string if
+	     *         no content field is found
+	     */
 	    private String extractAssistantMessage(String json) {
 
 	        int msgIdx = json.indexOf("\"message\"");
@@ -152,9 +184,13 @@ public class SearchTerms{
 	    }
 
 	    
-	    //
-	    private List<String> parseJsonStringArray(
-	            String text) {
+	    /**
+	     * Parses a JSON array of strings into a Java List of strings.
+	     *
+	     * @param text the JSON array returned by the model
+	     * @return a list containing the parsed search terms
+	     */
+	    private List<String> parseJsonStringArray(String text) {
 
 	        List<String> terms =
 	                new ArrayList<>();
@@ -209,9 +245,14 @@ public class SearchTerms{
 	    }
 	    
 	    
-	    //
-	    private String escapeJson(
-	            String text) {
+	    /**
+	     * Escapes special characters so text can be safely placed into
+	     * a JSON request body.
+	     *
+	     * @param text the text to escape
+	     * @return the escaped text
+	     */
+	    private String escapeJson(String text) {
 
 	        if (text == null)
 	            return "";

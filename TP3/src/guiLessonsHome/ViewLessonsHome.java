@@ -29,7 +29,7 @@ import javafx.scene.control.TextArea;
  * <p> Title: ViewLessonsHome </p>
  *
  * <p> Description: The JavaFX view for the Lessons Learned Home page. It lists the lessons
- * written by the current user and provides buttons to create, view/edit, and delete a lesson
+ * written by the current user and provides buttons to create, view/edit, view search terms, and delete a lesson
  * or to return to the previous page. The class is a singleton-style view: its widgets are
  * static and the layout is built once, the first time the page is displayed.</p>
  *
