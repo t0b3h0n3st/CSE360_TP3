@@ -29,6 +29,10 @@ public class User {
     private boolean contributorRole;
     private boolean curatorRole;
     
+    // [TP3] Viewer Implementation - Harrison
+    // This requires adding additional getters/setters + modifying the constructor.
+    private boolean viewerRole;
+    
     
     /*****
      * <p> Method: User() </p>
@@ -59,7 +63,7 @@ public class User {
      */
     // Constructor to initialize a new User object with userName, password, and role.
     public User(String userName, String password, String fn, String mn, String ln, String pfn, 
-    		String ea, boolean r1, boolean r2, boolean r3) {
+    		String ea, boolean r1, boolean r2, boolean r3, boolean r4) {
         this.userName = userName;
         this.password = password;
         this.firstName = fn;
@@ -70,6 +74,7 @@ public class User {
         this.adminRole = r1;
         this.contributorRole = r2;
         this.curatorRole = r3;
+        this.viewerRole = r4;
     }
 
     
@@ -112,6 +117,19 @@ public class User {
     // Sets the curatorRole user.
     public void setCuratorRole(boolean role) {
     	this.curatorRole=role;
+    }
+    
+    /*****
+     * <p> Method: void setViewerRole(boolean role) </p>
+     * 
+     * <p> Description: This setter defines the viewerRole attribute. </p>
+     * 
+     * @param role is a boolean that specifies if this user in playing viewerRole.
+     * 
+     */
+    // Sets the curatorRole user.
+    public void setViewerRole(boolean role) {
+    	this.viewerRole = role;
     }
 
     
@@ -241,6 +259,17 @@ public class User {
      */
     // Gets the current value of the curatorRole attribute.
     public boolean getCuratorRole() { return curatorRole; }
+    
+    /*****
+     * <p> Method: String getViewerRole() </p>
+     * 
+     * <p> Description: This getter returns the value of the viewerRole attribute. </p>
+     * 
+     * @return a String of "TRUE" or "FALSE" based on state of the attribute
+	 *
+     */
+    // Gets the current value of the curatorRole attribute.
+    public boolean getViewerRole() { return viewerRole; }
 
         
     /*****
@@ -259,4 +288,6 @@ public class User {
     	if (curatorRole) numRoles++;
     	return numRoles;
     }
+    
+
 }

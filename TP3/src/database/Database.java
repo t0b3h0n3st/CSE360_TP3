@@ -63,6 +63,7 @@ public class Database {
 	private boolean currentAdminRole;
 	private boolean currentContributorRole;
 	private boolean currentCuratorRole;
+	private boolean currentViewerRole;
 	private boolean currentIsOneTimePassword;
 
 	/*******
@@ -314,10 +315,10 @@ public class Database {
      *  HW2 END
         ---------- */
 		
-		/*  ----------
-	     *  TP2 Start
-	        ---------- */
-		// check if there the user has the role
+	/*  ----------
+	 *  TP2 Start
+	   	---------- */
+		
 		  /**
 		   * Checks whether a user has the contributor role.
 		   *
@@ -343,7 +344,6 @@ public class Database {
 		    }
 		
 		
-		// check if there the user has the role
 		  /**
 		   * Checks whether a user has the curator role.
 		   *
@@ -366,6 +366,34 @@ public class Database {
 		            e.printStackTrace();
 		        }
 		        return curator;
+		    }
+		  
+		  /* --------------------------------------------
+		   * [added in for TP3, viewer implementation]
+		     -------------------------------------------- */
+		  
+		  /**
+		   * Checks whether a user has the Viewer role.
+		   *
+		   * @param username the username to check
+		   * @return {@code true} if the user has the Viewer role, {@code false} otherwise
+		   *         (including when the user does not exist)
+		   */
+		  public boolean isViewer(String username) {
+		        String adminStatusQuery = "SELECT viewerRole FROM userDB WHERE userName = ?";
+		        boolean viewer = false;
+		        try (PreparedStatement pstmt = connection.prepareStatement(adminStatusQuery)) {
+		            pstmt.setString(1, username);
+		            ResultSet rs = pstmt.executeQuery();
+		            // there will only be one row, since usernames are unique.
+		            // if there is such a row with the userName, we will go into it and extract the value
+		            if (rs.next()) {
+		                viewer = rs.getBoolean("viewerRole");
+		            }
+		        } catch (SQLException e) {
+		            e.printStackTrace();
+		        }
+		        return viewer;
 		    }
 		  
 		  /**
@@ -504,8 +532,16 @@ public class Database {
 			        e.printStackTrace();
 			    }
 		  }
+		  
+	/* -------------
+	 * [END OF TP2]
+	   ------------- */
 		
-	    
+	
+	/* -------------
+	 * [TP1 START]
+	   -------------*/
+		  
 	/** 
 	 * <p> Method: boolean isAdmin(String username)
 	 * <p> Description: This is a helper method used to check whether a given user is an admin.
@@ -584,7 +620,9 @@ public class Database {
  * 
  * <p> Description: Used to create new instances of the two database tables used by this class.</p>
  * 
- */
+ */	
+	
+
 	private void createTables() throws SQLException {
 		// Create the user database
 		String userTable = "CREATE TABLE IF NOT EXISTS userDB ("
@@ -600,24 +638,25 @@ public class Database {
 				//TP1
 				+ "contributorRole BOOL DEFAULT FALSE, "
 				+ "curatorRole BOOL DEFAULT FALSE, "
+				+ "viewerRole BOOL DEFAULT FALSE, " // [added in for TP3]
 				+ "oneTimePassword VARCHAR(255), "
 				+ "isOneTimePassword BOOL DEFAULT FALSE)";
-	statement.execute(userTable);
-	// Existing installations already have userDB, so CREATE TABLE alone does not add
-	// the two reset columns to their saved H2 database.
-	statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS "
+		statement.execute(userTable);
+		// Existing installations already have userDB, so CREATE TABLE alone does not add
+		// the two reset columns to their saved H2 database.
+		statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS "
 			+ "oneTimePassword VARCHAR(255)");
-	statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS "
+		statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS "
 			+ "isOneTimePassword BOOL DEFAULT FALSE");
-	//
-		
-		
+
         statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS " 
                 + "adminRole BOOL DEFAULT FALSE");
         statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS "
                 + "contributorRole BOOL DEFAULT FALSE");
         statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS " 
                 + "curatorRole BOOL DEFAULT FALSE");
+        statement.execute("ALTER TABLE userDB ADD COLUMN IF NOT EXISTS " 
+                + "viewerRole BOOL DEFAULT FALSE");
 		
 		// Create the invitation codes table
 	    String invitationCodesTable = "CREATE TABLE IF NOT EXISTS InvitationCodes ("
@@ -718,8 +757,8 @@ public class Database {
  */
 	public void register(User user) throws SQLException {
 		String insertUser = "INSERT INTO userDB (userName, password, firstName, middleName, "
-				+ "lastName, preferredFirstName, emailAddress, adminRole, contributorRole, curatorRole) "
-				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				+ "lastName, preferredFirstName, emailAddress, adminRole, contributorRole, curatorRole, viewerRole) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		try (PreparedStatement pstmt = connection.prepareStatement(insertUser)) {
 			currentUsername = user.getUserName();
 			pstmt.setString(1, currentUsername);
@@ -750,6 +789,10 @@ public class Database {
 			
 			currentCuratorRole = user.getCuratorRole();
 			pstmt.setBoolean(10, currentCuratorRole);
+			
+			// [TP3 Viewer Implementation]
+			currentViewerRole = user.getViewerRole();
+			pstmt.setBoolean(11, currentViewerRole);
 			
 			pstmt.executeUpdate();
 		}
