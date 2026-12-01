@@ -155,6 +155,9 @@ public class ViewCreateLesson {
     	// BUTTON ACTIONS:
     	confirmButton.setOnAction((_) -> {ControllerCreateLesson.confirmCreation(theUser);}); // CREATE BUTTON:
     	returnButton.setOnAction((_) -> {ControllerCreateLesson.performReturn(); }); // RETURN TO HOME:
+    	coachButton.setOnAction((_) -> {ControllerCreateLesson.requestCoaching(); }); // AI FEEDBACK ON THE DRAFT:
+    	brainstormButton.setOnAction((_) -> {ControllerCreateLesson.goToBrainstorm(theStage, theUser); }); // AI INTERVIEW:
+    	        
     	
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
     	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, categoryLabel, category, confirmButton, returnButton, lessonTitle, lessonText, coachButton, brainstormButton);

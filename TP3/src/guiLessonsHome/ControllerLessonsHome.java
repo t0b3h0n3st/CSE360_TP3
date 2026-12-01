@@ -273,36 +273,13 @@ public class ControllerLessonsHome {
 		
 	}
 	
-	
-	protected static void goToSearchTerms(Stage theStage, User theUser) {
-		String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
-		
-		if (selectedRow == null) {
-			ViewLessonsHome.apiAlert.setHeaderText("Error.");
-			ViewLessonsHome.apiAlert.setContentText("You must first select a lesson in order to generate search terms.");
-			ViewLessonsHome.apiAlert.showAndWait();
-			return;
-		}
-		
-		// Rows in the form of "[title] (ID: [id])"
-				int start = selectedRow.lastIndexOf("(ID: ") + 5; // get the last index of the opening parantheses, then the int value is 5 indices more
-				int end = selectedRow.lastIndexOf(")"); // get the index of the last closing parantheses, we will not include this in the substring
-				int id = Integer.parseInt(selectedRow.substring(start, end)); // parse the substring which returns the ID value in a string (into an integer)
-				
-		
-		
-		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
-	
-	}
-	
 	/**
 	* Handles the AI Keyword Ideas button. The text typed in the search box is sent to the AI,
 	* which proposes three alternative keywords. The user picks one in a dialog; it is put in
 	* the search box and the list is filtered with it. Cancelling leaves the search unchanged.
 	*/
-	
-	 protected static void suggestKeywords() {
-	     String query = ViewLessonsHome.searchFilter.getText();
+	   protected static void suggestKeywords() {
+	       String query = ViewLessonsHome.searchFilter.getText();
 	       query = query == null ? "" : query.trim();
 	       
 	       if (!aiTools.AiWritingTool.isConfigured()) {
@@ -337,7 +314,30 @@ public class ControllerLessonsHome {
 	           ViewLessonsHome.suggestKeywordsButton.setDisable(false);
 	           ViewLessonsHome.suggestKeywordsButton.setText("AI Keyword Ideas");
 	           aiTools.AiUI.showError("Could not get suggestions", ex.getMessage());
-	       });
-	   }
+	     });
+	}
+	
+	
+	protected static void goToSearchTerms(Stage theStage, User theUser) {
+		String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
+		
+		if (selectedRow == null) {
+			ViewLessonsHome.apiAlert.setHeaderText("Error.");
+			ViewLessonsHome.apiAlert.setContentText("You must first select a lesson in order to generate search terms.");
+			ViewLessonsHome.apiAlert.showAndWait();
+			return;
+		}
+		
+		// Rows in the form of "[title] (ID: [id])"
+				int start = selectedRow.lastIndexOf("(ID: ") + 5; // get the last index of the opening parantheses, then the int value is 5 indices more
+				int end = selectedRow.lastIndexOf(")"); // get the index of the last closing parantheses, we will not include this in the substring
+				int id = Integer.parseInt(selectedRow.substring(start, end)); // parse the substring which returns the ID value in a string (into an integer)
+				
+		
+		
+		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
+	
+	}
+	
 	
 }	
