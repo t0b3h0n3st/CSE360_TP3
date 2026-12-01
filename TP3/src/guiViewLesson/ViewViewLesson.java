@@ -123,6 +123,8 @@ public class ViewViewLesson {
 			        lockTitleButton.setVisible(true);
 			        lockDescriptionButton.setVisible(true);
 			        
+			        aiRefineButton.setVisible(true);
+			        
 			        // every time the curator enters the page: it'll be editable for them (fixes bug where you log in as contributor first)
 			        titleText.setEditable(true);
 			        lessonText.setEditable(true);
@@ -140,6 +142,9 @@ public class ViewViewLesson {
 			    } else {
 			    	lockTitleButton.setVisible(false);
 			        lockDescriptionButton.setVisible(false);
+			        
+			        aiRefineButton.setVisible(false);
+			        
 	        	    curatorInfoLabel.setVisible(false);
 	        	    curatorInfoText.setVisible(false);
 	        	    
