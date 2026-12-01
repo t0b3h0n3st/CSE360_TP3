@@ -79,6 +79,9 @@ public class ViewViewLesson {
 	public static Button lockTitleButton = new Button("Lock Title");
 	public static Button lockDescriptionButton = new Button("Lock Description");
 	
+	/** AI tool ported from LessonShare: one-sentence summary of the lesson on screen. */
+	protected static Button summaryButton = new Button("AI Summary");
+	
 	// TEXT FIELDS:
 	protected static TextField titleText = new TextField();
 	protected static TextArea lessonText = new TextArea();
@@ -258,6 +261,9 @@ public class ViewViewLesson {
 		setupButtonUI(experienceButton, "Dialog", 18, 250, Pos.CENTER, 20, 495);
 		setupButtonUI(statisticsButton, "Dialog", 18, 225, Pos.CENTER, 550, 100);
 
+		setupButtonUI(summaryButton, "Dialog", 16, 125, Pos.CENTER, 660, 150);
+
+
 
     	setupButtonUI(saveButton, "Dialog", 18, 150, Pos.CENTER, 240, 550);
     	setupButtonUI(lockTitleButton, "Dialog", 18, 150, Pos.CENTER, 440, 550);
@@ -266,6 +272,7 @@ public class ViewViewLesson {
 		// angel : 
     	setupButtonUI(aiRefineButton, "Dialog", 16, 180, Pos.CENTER, 550, 395);
     	// setupButtonUI(saveCuratorInfoButton, "Dialog", 16, 180, Pos.CENTER, 670, 450);
+
 
        	// TEXT FIELD UI:
     	setupTextUI(titleText, "Arial", 16, 400, Pos.CENTER_LEFT, 280, 60, true);
@@ -302,6 +309,7 @@ public class ViewViewLesson {
     	saveButton.setOnAction((_) -> {ControllerViewLesson.performSave(theLesson, theUser);}); // CREATE BUTTON:
 		returnButton.setOnAction((_) -> {ControllerViewLesson.performReturn(); }); // RETURN TO HOME:
 		experienceButton.setOnAction((_) -> guiExperience.ViewExperience.displayExperience(theStage, theUser, theLesson));
+		summaryButton.setOnAction((_) -> {ControllerViewLesson.requestSummary(); });
     	lockTitleButton.setOnAction((_) -> {ControllerViewLesson.performTitleLock(theLesson); }); // TP2
     	lockDescriptionButton.setOnAction((_) -> {ControllerViewLesson.performDescriptionLock(theLesson); }); // TP2
     	aiRefineButton.setOnAction((_) -> {ControllerViewLesson.performAIRefine();});//TP3
@@ -310,7 +318,9 @@ public class ViewViewLesson {
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
 
     	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, titleText, lessonText, category, categoryLabel, curatorInfoLabel, 
-			curatorInfoText, saveButton, returnButton, lockTitleButton, lockDescriptionButton, experienceButton, statisticsButton, aiRefineButton);
+			curatorInfoText, saveButton, returnButton, lockTitleButton, lockDescriptionButton, experienceButton, statisticsButton, summaryButton, aiRefineButton);
+
+
 	}
 	
     // copy pasted again

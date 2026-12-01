@@ -11,6 +11,9 @@ import java.util.Optional;
 import database.Database;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import aiTools.AiUI;
+import aiTools.AiWritingTool;
+import guiBrainstorm.ViewBrainstorm;
 
 /**
  * <p> Title: ControllerCreateLesson </p>
@@ -78,6 +81,55 @@ public class ControllerCreateLesson {
 		ViewCreateLesson.lessonTitle.clear();
 		ViewCreateLesson.lessonText.clear();
 	}
+	
+	/**
+	* Handles the AI Writing Coach button. The current draft title and text are sent to the AI,
+	* which replies with a few bullet points of feedback shown in a dialog. Nothing is changed
+	* or saved. The call runs on a background thread so the window stays responsive.
+	*/
+	   
+	   protected static void requestCoaching() {
+	       String title = ViewCreateLesson.lessonTitle.getText().trim();
+	       String text = ViewCreateLesson.lessonText.getText().trim();
+       
+	       if (!AiWritingTool.isConfigured()) {
+	           AiUI.showNotConfigured();
+	           return;
+	       }
+	       if (text.isEmpty()) {
+	           AiUI.showError("Nothing to review", "Write some of your lesson first, then ask the coach for feedback.");
+	           return;
+	       }
+	       
+	       ViewCreateLesson.coachButton.setDisable(true);
+	       ViewCreateLesson.coachButton.setText("Thinking...");
+	       AiUI.runAsync(() -> AiWritingTool.coachEntry(title, text), feedback -> {
+	           ViewCreateLesson.coachButton.setDisable(false);
+	           ViewCreateLesson.coachButton.setText("AI Writing Coach");
+	           AiUI.showResult("AI Writing Coach", "Feedback on your draft", feedback);
+	       }, ex -> {
+	           ViewCreateLesson.coachButton.setDisable(false);
+	           ViewCreateLesson.coachButton.setText("AI Writing Coach");
+	           AiUI.showError("The coach could not respond", ex.getMessage());
+	       });
+	   }
+	   
+	   /**
+	    * Opens the AI Brainstorm page, where an AI interviewer helps the user draw lessons out of
+	    * a project and save them as a new lesson. The current draft in this form is not carried over.
+	    *
+	    * @param theStage the JavaFX stage on which to display the page
+	    * @param theUser the currently logged-in user
+	    */
+	   
+	   protected static void goToBrainstorm(Stage theStage, User theUser) {
+	       if (!AiWritingTool.isConfigured()) {
+	           AiUI.showNotConfigured();
+	           return;
+	       }
+	       ViewBrainstorm.displayBrainstorm(theStage, theUser);
+	   }
+	   
 	
 	/**
 	 * Handles the Return button by navigating back to the Lessons Learned Home page. Any

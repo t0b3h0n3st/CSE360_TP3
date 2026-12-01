@@ -82,6 +82,8 @@ public class ViewLessonsHome {
 	
 	protected static TextField searchFilter = new TextField();
 	
+	   
+	
 	
 //	protected static Button logoutButton = new Button("Logout");
 //	protected static Button quitButton = new Button("Quit");
@@ -221,6 +223,8 @@ public class ViewLessonsHome {
     	//TP3
     	setupButtonUI(searchTermsButton, "Dialog", 18, 150, Pos.CENTER, 575, 450);
     	
+        
+    	
     	// bottom buttons: 
     	setupButtonUI(returnButton, "Dialog", 18, 200, Pos.CENTER, 20, 540);
 	
@@ -254,6 +258,8 @@ public class ViewLessonsHome {
     	setupTextWidget(searchFilter, 550, 120, "Arial", 18, 245, Pos.BASELINE_LEFT, true);
 	 
     	searchFilter.setOnAction((_) -> {ControllerLessonsHome.filterList(list);});
+    	
+        
     	
     	// LIST VIEW LISTENER:
     	// not too sure exactly - but it basically observes whenever there is a click on the list view

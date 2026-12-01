@@ -294,7 +294,11 @@ public class ControllerLessonsHome {
 		
 	}
 	
-	/**
+	
+	
+	
+	
+	 /*
 	 * Opens the search terms of the selected lesson in the list on the search term Lesson page. 
 	 * If no row is selected, an alert is shown instead. The lesson ID is parsed from the selected row 
 	 * text and used to load the search terms from the database.
@@ -302,6 +306,7 @@ public class ControllerLessonsHome {
 	 * @param theStage the JavaFX stage on which to display the page
 	 * @param theUser the currently logged-in user
 	 */
+
 	protected static void goToSearchTerms(Stage theStage, User theUser) {
 		String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
 		
@@ -322,4 +327,6 @@ public class ControllerLessonsHome {
 		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
 	
 	}
+	
+	
 }	

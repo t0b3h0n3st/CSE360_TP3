@@ -64,7 +64,11 @@ public class ViewCreateLesson {
 	
 	// BUTTONS:
 	protected static Button confirmButton = new Button("Confirm");
-	protected static Button returnButton = new Button("Return to Lessons Learned Home Page");
+	protected static Button returnButton = new Button("Return");
+	
+	// AI WRITING TOOLS (ported from LessonShare):
+	protected static Button coachButton = new Button("AI Writing Coach");
+	protected static Button brainstormButton = new Button("Brainstorm with AI");
 	
 	// TEXT:
 	protected static TextField lessonTitle = new TextField();
@@ -133,8 +137,10 @@ public class ViewCreateLesson {
     	lessonText.setLayoutY(180);
     	
     	// BUTTON UI:
-    	setupButtonUI(confirmButton, "Dialog", 18, 100, Pos.CENTER, 450, 540);
-    	setupButtonUI(returnButton, "Dialog", 18, 250, Pos.CENTER, 25, 540);
+    	setupButtonUI(returnButton, "Dialog", 18, 250, Pos.CENTER, 25, 545);
+    	setupButtonUI(confirmButton, "Dialog", 18, 100, Pos.CENTER, 675, 545);
+    	setupButtonUI(coachButton, "Dialog", 16, 245, Pos.CENTER, 150, 492);
+    	setupButtonUI(brainstormButton, "Dialog", 16, 245, Pos.CENTER, 405, 492);
     	
 		// ALERTS:
 		alertMsg.setTitle("Error");
@@ -149,9 +155,12 @@ public class ViewCreateLesson {
     	// BUTTON ACTIONS:
     	confirmButton.setOnAction((_) -> {ControllerCreateLesson.confirmCreation(theUser);}); // CREATE BUTTON:
     	returnButton.setOnAction((_) -> {ControllerCreateLesson.performReturn(); }); // RETURN TO HOME:
+    	coachButton.setOnAction((_) -> {ControllerCreateLesson.requestCoaching(); }); // AI FEEDBACK ON THE DRAFT:
+    	brainstormButton.setOnAction((_) -> {ControllerCreateLesson.goToBrainstorm(theStage, theUser); }); // AI INTERVIEW:
+    	        
     	
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
-    	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, categoryLabel, category, confirmButton, returnButton, lessonTitle, lessonText);
+    	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, categoryLabel, category, confirmButton, returnButton, lessonTitle, lessonText, coachButton, brainstormButton);
 	}
 	
 	
