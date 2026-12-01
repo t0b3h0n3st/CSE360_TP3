@@ -67,11 +67,7 @@ public class ControllerMultipleRoleDispatch {
 		// See if contributorRole
 		} else if (role.compareTo("Contributor") == 0) {
 
-<<<<<<< HEAD
 			// It is Contributor Role
-=======
-			// It is contributorRole Role
->>>>>>> angel_AI_tools_curator
 			guiContributor.ViewContributorHome.displayContributorHome(
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theStage, 
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theUser);
@@ -79,7 +75,6 @@ public class ControllerMultipleRoleDispatch {
 		// See if curatorRole
 		} else if (role.compareTo("Curator") == 0) {
 			
-<<<<<<< HEAD
 			// It is Curator Role
 			guiCurator.ViewCuratorHome.displayCuratorHome(
 					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theStage, 
@@ -96,14 +91,6 @@ public class ControllerMultipleRoleDispatch {
 		}
 		
 		else {
-=======
-			// It is Role 2 Role
-			guiCurator.ViewCuratorHome.displayCuratorHome(
-					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theStage, 
-					guiMultipleRoleDispatch.ViewMultipleRoleDispatch.theUser);
-			
-		} else {
->>>>>>> angel_AI_tools_curator
 			// Invalid role
 			System.out.println("*** ERROR *** GUIMultipleRoleDispatch was asked to dispatch to " +
 					"a role, " + role + ", that is not supported!");

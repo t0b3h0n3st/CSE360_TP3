@@ -4,23 +4,17 @@ import guiContributor.ViewContributorHome;
 import guiCurator.ViewCuratorHome;
 import guiCreateLesson.ViewCreateLesson;
 import guiDeleteUser.ViewDeleteUser;
-<<<<<<< HEAD
 import guiSearchTerms.ViewSearchTerms;
 import guiViewLesson.ViewViewLesson;
 
 
 import java.util.ArrayList;
 import java.util.List;
-=======
-import guiViewLesson.ViewViewLesson;
-
->>>>>>> angel_AI_tools_curator
 import java.util.Optional;
 
 import database.Database;
 import entityClasses.User;
 import entityClasses.LessonsLearned;
-<<<<<<< HEAD
 import entityClasses.LessonsLearnedCollection;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListView;
@@ -29,12 +23,6 @@ import javafx.stage.Stage;
 
 
 
-=======
-import javafx.scene.control.ButtonType;
-import javafx.stage.Stage;
-
-
->>>>>>> angel_AI_tools_curator
 /**
  * <p> Title: ControllerLessonsHome </p>
  *
@@ -50,10 +38,7 @@ import javafx.stage.Stage;
 public class ControllerLessonsHome {
 	private static Database database = applicationMain.FoundationsMain.database;
 	
-<<<<<<< HEAD
 	
-=======
->>>>>>> angel_AI_tools_curator
 	/**
 	 * Navigates to the Create Lesson page.
 	 *
@@ -116,11 +101,7 @@ public class ControllerLessonsHome {
 				LessonsLearned lesson = database.getLessonByID(id);
 				
 				if(lesson.getIsLessonLocked() || lesson.getIsTitleLocked() || lesson.getIsDescriptionLocked()) {
-<<<<<<< HEAD
 					ViewLessonsHome.deleteAlert.setContentText("The lesson or a part of the lesson is locked");
-=======
-					ViewLessonsHome.deleteAlert.setContentText("The lesson or a part of the esson is locked");
->>>>>>> angel_AI_tools_curator
 					ViewLessonsHome.deleteAlert.showAndWait();
 					
 					return;
@@ -244,7 +225,6 @@ public class ControllerLessonsHome {
 	            ViewLessonsHome.theStage, ViewLessonsHome.theUser);
 	    }
 	}
-<<<<<<< HEAD
 	
 	//THE FOLLOWING IS FOR TP3: 
 	/* -------
@@ -314,6 +294,4 @@ public class ControllerLessonsHome {
 		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
 	
 	}
-=======
->>>>>>> angel_AI_tools_curator
 }	

@@ -33,28 +33,28 @@ public class MultipleRoleDispatchTestbed {
             "adminTest", "Password1!",
             "Admin", "", "Test", "Admin",
             "admin@test.com",
-            true, false, false
+            true, false, false, false
         );
 
         User contributorUser = new User(
             "contributorTest", "Password1!",
             "Contributor", "", "Test", "Contributor",
             "contributor@test.com",
-            false, true, false
+            false, true, false, false
         );
 
         User curatorUser = new User(
             "curatorTest", "Password1!",
             "Curator", "", "Test", "Curator",
             "curator@test.com",
-            false, false, true
+            false, false, true, false
         );
 
         User multipleRoleUser = new User(
             "multipleTest", "Password1!",
             "Multiple", "", "Test", "Multiple",
             "multiple@test.com",
-            true, true, true
+            true, true, true, false
         );
 
         // Add test users to the database

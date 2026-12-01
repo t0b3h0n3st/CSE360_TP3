@@ -11,8 +11,7 @@ import java.util.regex.Pattern;
 
 public class GroqService {
 
-    private static final String API_KEY =
-            System.getenv("GROQ_API_KEY");
+    private static final String API_KEY = applicationMain.FoundationsMain.llmApiKey;
 
     /**
      * Uses the Groq API to generate a clearer version of the provided

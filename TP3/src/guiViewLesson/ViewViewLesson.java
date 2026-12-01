@@ -45,10 +45,7 @@ public class ViewViewLesson {
 	
 	// IMPORTANT VARIABLES FROM OTHER CLASSES:
 	protected static User theUser;
-<<<<<<< HEAD
 	protected static String currentRole;
-=======
->>>>>>> angel_AI_tools_curator
 	protected static ViewViewLesson theView;
 	private static Database theDatabase = applicationMain.FoundationsMain.database;
 	protected static LessonsLearned theLesson;
