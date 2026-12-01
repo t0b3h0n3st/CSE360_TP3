@@ -252,8 +252,14 @@ public class ControllerLessonsHome {
 	 *  @param list the ListView containing the lessons to display
 	   */
 	protected static void filterList(ListView<String> list) {
-		LessonsLearnedCollection lessonsCollection; 
-		lessonsCollection = database.getAllLessons();
+		LessonsLearnedCollection lessonsCollection;
+		
+		// curator : filter the list to see everyone : 
+		if ("Curator".equals(ViewLessonsHome.currentRole) || "Viewer".equals(ViewLessonsHome.currentRole)) {
+			lessonsCollection = database.getAllLessons();
+		} else {
+			lessonsCollection = database.getLessonByAuthor(ViewLessonsHome.theUser.getUserName());
+		}
 		
 		String filterKey = ViewLessonsHome.searchFilter.getText().toLowerCase();
 		if (filterKey == null || filterKey.isEmpty()) {
