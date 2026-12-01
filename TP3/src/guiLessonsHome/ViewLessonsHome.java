@@ -24,7 +24,10 @@ import entityClasses.LessonsLearned;
 import entityClasses.LessonsLearnedCollection;
 import entityClasses.User;
 import javafx.scene.control.TextArea;
+<<<<<<< HEAD
 import guiMultipleRoleDispatch.ViewMultipleRoleDispatch;
+=======
+>>>>>>> angel_AI_tools_curator
 
 /**
  * <p> Title: ViewLessonsHome </p>
@@ -47,7 +50,10 @@ public class ViewLessonsHome {
 	
 	// IMPORTANT VARIABLES FROM OTHER CLASSES:
 	protected static User theUser;
+<<<<<<< HEAD
 	protected static String currentRole; // handles multi-roled users.
+=======
+>>>>>>> angel_AI_tools_curator
 	protected static ViewLessonsHome theView;
 	private static Database theDatabase = applicationMain.FoundationsMain.database;
 	
@@ -76,6 +82,7 @@ public class ViewLessonsHome {
 	protected static Alert deleteConfirm = new Alert(AlertType.CONFIRMATION, "", ButtonType.YES, ButtonType.NO);
 	protected static Alert viewAlert = new Alert(AlertType.INFORMATION);
 	
+<<<<<<< HEAD
 	//[IVAN]TP3:
 	protected static Button searchTermsButton = new Button("Search Terms");
 	protected static Alert apiAlert = new Alert(AlertType.INFORMATION);
@@ -83,11 +90,17 @@ public class ViewLessonsHome {
 	protected static TextField searchFilter = new TextField();
 	
 	
+=======
+>>>>>>> angel_AI_tools_curator
 //	protected static Button logoutButton = new Button("Logout");
 //	protected static Button quitButton = new Button("Quit");
 	
 	// LIST VIEW (TEMPORARY FOR NOW):
+<<<<<<< HEAD
 	protected static ListView<String> list = new ListView<String>();
+=======
+	protected static ListView<String> list = new ListView<String>(); 
+>>>>>>> angel_AI_tools_curator
 	
 	/**
 	 * Displays the Lessons Learned Home page. The list is refreshed with the current user's
@@ -106,6 +119,7 @@ public class ViewLessonsHome {
 		
 		LessonsLearnedCollection lessonsCollection;
 		
+<<<<<<< HEAD
 		// DETERMINE WHICH IS THE ACTIVE ROLE (fixes issues with multi-roled users)
 		if (theDatabase.getNumberOfRoles(user) > 1) {
 			// gets the current role from whatever they selected in the combo box :
@@ -133,10 +147,18 @@ public class ViewLessonsHome {
 			//TP3
 			searchTermsButton.setVisible(true); // [IVAN]
 			
+=======
+		// USER IS A CURATOR:
+		if (theDatabase.isCurator(theUser.getUserName())) {
+			// MAKE THE CORRESPONDING BUTTONS VISIBLE / NOT :
+			createButton.setVisible(false); // [ANGEL] 
+			lockLessonButton.setVisible(true); // [IVAN]
+>>>>>>> angel_AI_tools_curator
 			
 			// IF CURATOR : RETRIEVE ALL LESSONS, regardless of author name.
 		    lessonsCollection = theDatabase.getAllLessons();
 		}
+<<<<<<< HEAD
 		
 		// [TP3 Implementation - limited access for Viewers]
 		// USER IS A VIEWER : 
@@ -162,16 +184,26 @@ public class ViewLessonsHome {
 			
 			//TP3
 			searchTermsButton.setVisible(false); // [IVAN]
+=======
+		// USER IS NOT A CURATOR (CONTRIBUTOR as of TP2)
+		else {
+			// MAKE THE CORRESPONDING BUTTONS VISIBLE / NOT :
+			createButton.setVisible(true);
+			lockLessonButton.setVisible(false);
+>>>>>>> angel_AI_tools_curator
 			
 			// RETRIEVE LESSON COLLECTION BASED ON THE AUTHOR: (since contributors can only see their own work, the contributor name):
 		    lessonsCollection = theDatabase.getLessonByAuthor(theUser.getUserName());
 		}
 		
+<<<<<<< HEAD
 		// safety net, but realistically this should not ever get to this point, since only the roles above can access this page.
 		else {
 			lessonsCollection = new LessonsLearnedCollection();
 		}
 		
+=======
+>>>>>>> angel_AI_tools_curator
 		// Fill the list with the corresponding lessonCollection list. it will either be all or by author.
 		fillList(list, lessonsCollection.getLessons());
 		
@@ -184,8 +216,13 @@ public class ViewLessonsHome {
 		// if the list view is empty (user has not created anything), prompt a message:
 		if (list.getItems().isEmpty()) {
 			
+<<<<<<< HEAD
 			// [HARRISON] added this nice condition : will display a different helpful message to curators & viewers vs contributor if lessons list is empty.
 			if (!"Contributor".equals(currentRole)) {
+=======
+			// [HARRISON] added this nice condition : will display a different helpful message to curators vs contributor if lessons list is empty.
+			if (theDatabase.isCurator(theUser.getUserName())) {
+>>>>>>> angel_AI_tools_curator
 				message.setText("No contributor has created a lesson yet, so there are no lessons to view.");
 			}
 			else {
@@ -216,9 +253,13 @@ public class ViewLessonsHome {
     	setupButtonUI(createButton, "Dialog", 18, 150, Pos.CENTER, 25, 120);
     	setupButtonUI(viewButton, "Dialog", 18, 150, Pos.CENTER, 200, 120);
     	setupButtonUI(deleteButton, "Dialog", 18, 150, Pos.CENTER, 375, 120);
+<<<<<<< HEAD
     	setupButtonUI(lockLessonButton, "Dialog", 18, 150, Pos.CENTER, 25, 120);
     	//TP3
     	setupButtonUI(searchTermsButton, "Dialog", 18, 150, Pos.CENTER, 575, 450);
+=======
+    	setupButtonUI(lockLessonButton, "Dialog", 18, 150, Pos.CENTER, 550, 120);
+>>>>>>> angel_AI_tools_curator
     	
     	// bottom buttons: 
     	setupButtonUI(returnButton, "Dialog", 18, 200, Pos.CENTER, 20, 540);
@@ -248,11 +289,14 @@ public class ViewLessonsHome {
     	deleteButton.setOnAction((_) -> {ControllerLessonsHome.performDeletion();}); // DELETE BUTTON:
     	lockLessonButton.setOnAction((_) -> {ControllerLessonsHome.performLessonLock();}); // Lock Button:
     	returnButton.setOnAction((_) -> {ControllerLessonsHome.performReturn(); }); // RETURN TO HOME:
+<<<<<<< HEAD
     	searchTermsButton.setOnAction((_) -> {ControllerLessonsHome.goToSearchTerms(theStage, theUser); }); // CREATE SEARCH TERMS:
     	//LIST FILTER
     	setupTextWidget(searchFilter, 550, 120, "Arial", 18, 245, Pos.BASELINE_LEFT, true);
 	 
     	searchFilter.setOnAction((_) -> {ControllerLessonsHome.filterList(list);});
+=======
+>>>>>>> angel_AI_tools_curator
     	
     	// LIST VIEW LISTENER:
     	// not too sure exactly - but it basically observes whenever there is a click on the list view
@@ -261,8 +305,12 @@ public class ViewLessonsHome {
     	});
 
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
+<<<<<<< HEAD
     	theRootPane.getChildren().addAll(topLabel, createButton, viewButton, lockLessonButton, deleteButton, 
     			returnButton, userLabel, message, list, searchTermsButton, searchFilter);
+=======
+    	theRootPane.getChildren().addAll(topLabel, createButton, viewButton, lockLessonButton, deleteButton, returnButton, userLabel, message, list);
+>>>>>>> angel_AI_tools_curator
 	}
 	
 	/**
@@ -284,7 +332,11 @@ public class ViewLessonsHome {
 			String row = String.format("%s / %s", title, category);
 			
 			// UI update: include author names if it's a curator. no need for contributors, since they can only see their own.
+<<<<<<< HEAD
 			if (!"Contributor".equals(currentRole)) {
+=======
+			if (theDatabase.isCurator(theUser.getUserName())) {
+>>>>>>> angel_AI_tools_curator
 				row += String.format(" / by %s", lessonsList.get(i).getAuthor());
 			}
 			row += String.format(" (ID: %s)", id);
@@ -344,6 +396,7 @@ public class ViewLessonsHome {
 		t.setEditable(e);
 	}	
 	
+<<<<<<< HEAD
 	/*
 	 * Private local method to initialize the standard attribute fields for a text field
 	 */
@@ -358,5 +411,7 @@ public class ViewLessonsHome {
 		t.setEditable(e);
 	}
 	
+=======
+>>>>>>> angel_AI_tools_curator
 	
 }
