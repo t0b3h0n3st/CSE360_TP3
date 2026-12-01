@@ -20,7 +20,22 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
+/**
+ * <p> Title: ViewSearchTerms </p>
+ *
+ * <p> Description: The JavaFX view for the Search Terms page. It lists the search terms for the lesson
+ *  if they are already created, if not there is a button provided create them. After 5 seconds you will
+ *  have to click the refresh button to view the search terms. There are also an add and delete search term button, 
+ * and a confirm button to go to the previous page. The class is a singleton-style view: its widgets are
+ * static and the layout is built once, the first time the page is displayed.</p>
+ *
+ * @author who do I put here?
+ * @version 2.0
+ * @see ControllerSearchTerms
+ */
+
 public class ViewSearchTerms{
+	
 	// LABELS:
 	protected static Label topLabel = new Label("Search Terms Page");
 	protected static Label message = new Label();
@@ -46,15 +61,28 @@ public class ViewSearchTerms{
 		protected static Button confirmButton = new Button("Confirm");
 		protected static Button refreshButton = new Button("Refresh Page");
 		
-		//[IVAN]TP3:
+		
 		protected static int lessonID = 0;
+		
+		//ALERT: 
 		protected static Alert apiAlert = new Alert(AlertType.INFORMATION);
 		// TEXT:
 		protected static TextField addTerm = new TextField();
 		
-		// LIST VIEW (TEMPORARY FOR NOW):
+		// LIST VIEW :
 		protected static ListView<String> list = new ListView<String>();
 	
+		
+		
+		/**
+		 * Displays the search terms page. The list is refreshed with the current lessons
+		 * search term each time the page is shown, and a prompt is displayed when the user has not
+		 * created any lessons yet.
+		 *
+		 * @param ps the JavaFX stage on which to show the page
+		 * @param user the currently logged-in user
+		 * @param ID the current ID of the lesson
+		 */
 	public static void displaySearchTerms(Stage ps, User user, int ID) {
 		if (theView == null) theView = new ViewSearchTerms();        // Instantiate singleton if needed
 		theStage = ps;
@@ -64,6 +92,8 @@ public class ViewSearchTerms{
 		
 		List<String> searchTerms = theDatabase.getSearchTermsByID(ID);
 		
+		//IF THERE ARE SEARCH TERMS DISPLAY THEM, ELSE 
+		//LET THE CREATE BUTTON BE VISIBLE 
 		
 		if(searchTerms != null) {
 			fillList(list, searchTerms);
@@ -120,12 +150,10 @@ public class ViewSearchTerms{
 	}
 	
 	/**
-	 * Replaces the contents of a list view with one row per lesson. Each row has the form
-	 * {@code "[title] (ID: [id])"} so that the controller can recover the lesson ID from
-	 * the selected row.
+	 * Replaces the contents of a list view with one row per search term. 
 	 *
 	 * @param list the list view to fill
-	 * @param lessonsList the lessons to display
+	 * @param lessonsList the search terms to display
 	 */
 	protected static void fillList(ListView<String> list, List<String> lessonsList) {
 		list.getItems().clear(); // clear everytime this method is refreshed (so it doesnt duplicate)
@@ -136,6 +164,17 @@ public class ViewSearchTerms{
 	}
 	
     // copy pasted again
+	/**********
+	 * Private local method to initialize the standard fields for a label.
+	 *
+	 * @param l     The Label object to be initialized
+	 * @param ff    The font to be used
+	 * @param f     The size of the font to be used
+	 * @param w     The width of the Label
+	 * @param p     The alignment
+	 * @param x     The location from the left edge (x axis)
+	 * @param y     The location from the top (y axis)
+	 */
 	private void setupLabelUI(Label l, String ff, double f, double w, Pos p, double x, double y){
 		l.setFont(Font.font(ff, f));
 		l.setMinWidth(w);
