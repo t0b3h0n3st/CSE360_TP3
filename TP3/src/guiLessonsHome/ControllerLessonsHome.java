@@ -294,4 +294,50 @@ public class ControllerLessonsHome {
 		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
 	
 	}
+	
+	/**
+	* Handles the AI Keyword Ideas button. The text typed in the search box is sent to the AI,
+	* which proposes three alternative keywords. The user picks one in a dialog; it is put in
+	* the search box and the list is filtered with it. Cancelling leaves the search unchanged.
+	*/
+	
+	 protected static void suggestKeywords() {
+	     String query = ViewLessonsHome.searchFilter.getText();
+	       query = query == null ? "" : query.trim();
+	       
+	       if (!aiTools.AiWritingTool.isConfigured()) {
+	           aiTools.AiUI.showNotConfigured();
+	           return;
+	       }
+	       if (query.isEmpty()) {
+	           aiTools.AiUI.showError("Nothing to expand", "Type a word or topic in the search box first.");
+	           return;
+	       }
+	       
+	       final String finalQuery = query;
+	       ViewLessonsHome.suggestKeywordsButton.setDisable(true);
+	       ViewLessonsHome.suggestKeywordsButton.setText("Thinking...");
+	       aiTools.AiUI.runAsync(() -> aiTools.AiWritingTool.suggestKeywords(finalQuery), keywords -> {
+	           ViewLessonsHome.suggestKeywordsButton.setDisable(false);
+	           ViewLessonsHome.suggestKeywordsButton.setText("AI Keyword Ideas");
+	           if (keywords.isEmpty()) {
+	               aiTools.AiUI.showError("No suggestions", "The AI did not return any keywords. Try a different search.");
+	               return;
+	           }
+	           javafx.scene.control.ChoiceDialog<String> dialog = new javafx.scene.control.ChoiceDialog<>(keywords.get(0), keywords);
+	           dialog.setTitle("AI Keyword Ideas");
+	           dialog.setHeaderText("Try one of these instead of \"" + finalQuery + "\"");
+	           dialog.setContentText("Keyword:");
+	           Optional<String> picked = dialog.showAndWait();
+	           if (picked.isPresent()) {
+	               ViewLessonsHome.searchFilter.setText(picked.get());
+	               filterList(ViewLessonsHome.list);
+	           }
+	       }, ex -> {
+	           ViewLessonsHome.suggestKeywordsButton.setDisable(false);
+	           ViewLessonsHome.suggestKeywordsButton.setText("AI Keyword Ideas");
+	           aiTools.AiUI.showError("Could not get suggestions", ex.getMessage());
+	       });
+	   }
+	
 }	

@@ -195,7 +195,37 @@ public class ControllerViewLesson {
 			
 		}
 		
-		//End of TP2
+		/**
+		* Handles the AI Summary button. The title and text currently shown on the page (including
+		* unsaved edits) are sent to the AI, which replies with a one-sentence summary shown in a
+		* dialog. Nothing is saved. Available to every role.
+		*/
+		  
+		   protected static void requestSummary() {
+		       String title = ViewViewLesson.titleText.getText().trim();
+		       String text = ViewViewLesson.lessonText.getText().trim();
+		       
+		       if (!aiTools.AiWritingTool.isConfigured()) {
+		           aiTools.AiUI.showNotConfigured();
+		           return;
+		       }
+		       if (text.isEmpty()) {
+		           aiTools.AiUI.showError("Nothing to summarize", "This lesson has no text.");
+		           return;
+		       }
+		       
+		       ViewViewLesson.summaryButton.setDisable(true);
+		       ViewViewLesson.summaryButton.setText("Thinking...");
+		       aiTools.AiUI.runAsync(() -> aiTools.AiWritingTool.summarizeLesson(title, text), summary -> {
+		           ViewViewLesson.summaryButton.setDisable(false);
+		           ViewViewLesson.summaryButton.setText("AI Summary");
+		           aiTools.AiUI.showResult("AI Summary", "One-sentence summary", summary);
+		       }, ex -> {
+		           ViewViewLesson.summaryButton.setDisable(false);
+		           ViewViewLesson.summaryButton.setText("AI Summary");
+		           aiTools.AiUI.showError("Could not summarize", ex.getMessage());
+		       });
+		   }
 		
 		/**
 		 * Handles the Return button by navigating back to the Lessons Learned Home page without

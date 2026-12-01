@@ -82,6 +82,10 @@ public class ViewLessonsHome {
 	
 	protected static TextField searchFilter = new TextField();
 	
+	// AI tool ported from LessonShare: alternative search keywords for what was typed
+	protected static Button suggestKeywordsButton = new Button("AI Keyword Ideas");
+	   
+	
 	
 //	protected static Button logoutButton = new Button("Logout");
 //	protected static Button quitButton = new Button("Quit");
@@ -219,6 +223,8 @@ public class ViewLessonsHome {
     	setupButtonUI(lockLessonButton, "Dialog", 18, 150, Pos.CENTER, 25, 120);
     	//TP3
     	setupButtonUI(searchTermsButton, "Dialog", 18, 150, Pos.CENTER, 575, 450);
+    	setupButtonUI(suggestKeywordsButton, "Dialog", 14, 215, Pos.CENTER, 575, 160);
+        
     	
     	// bottom buttons: 
     	setupButtonUI(returnButton, "Dialog", 18, 200, Pos.CENTER, 20, 540);
@@ -253,6 +259,8 @@ public class ViewLessonsHome {
     	setupTextWidget(searchFilter, 550, 120, "Arial", 18, 245, Pos.BASELINE_LEFT, true);
 	 
     	searchFilter.setOnAction((_) -> {ControllerLessonsHome.filterList(list);});
+    	suggestKeywordsButton.setOnAction((_) -> {ControllerLessonsHome.suggestKeywords(); });
+        
     	
     	// LIST VIEW LISTENER:
     	// not too sure exactly - but it basically observes whenever there is a click on the list view
@@ -262,7 +270,7 @@ public class ViewLessonsHome {
 
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
     	theRootPane.getChildren().addAll(topLabel, createButton, viewButton, lockLessonButton, deleteButton, 
-    			returnButton, userLabel, message, list, searchTermsButton, searchFilter);
+    			returnButton, userLabel, message, list, searchTermsButton, searchFilter, suggestKeywordsButton);
 	}
 	
 	/**

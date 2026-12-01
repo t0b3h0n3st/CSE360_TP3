@@ -66,6 +66,10 @@ public class ViewCreateLesson {
 	protected static Button confirmButton = new Button("Confirm");
 	protected static Button returnButton = new Button("Return to Lessons Learned Home Page");
 	
+	// AI WRITING TOOLS (ported from LessonShare):
+	protected static Button coachButton = new Button("AI Writing Coach");
+	protected static Button brainstormButton = new Button("Brainstorm with AI");
+	
 	// TEXT:
 	protected static TextField lessonTitle = new TextField();
 	protected static TextArea lessonText = new TextArea();
@@ -135,6 +139,8 @@ public class ViewCreateLesson {
     	// BUTTON UI:
     	setupButtonUI(confirmButton, "Dialog", 18, 100, Pos.CENTER, 450, 540);
     	setupButtonUI(returnButton, "Dialog", 18, 250, Pos.CENTER, 25, 540);
+    	setupButtonUI(coachButton, "Dialog", 16, 150, Pos.CENTER, 285, 540);
+    	setupButtonUI(brainstormButton, "Dialog", 16, 200, Pos.CENTER, 580, 540);
     	
 		// ALERTS:
 		alertMsg.setTitle("Error");
@@ -151,7 +157,7 @@ public class ViewCreateLesson {
     	returnButton.setOnAction((_) -> {ControllerCreateLesson.performReturn(); }); // RETURN TO HOME:
     	
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
-    	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, categoryLabel, category, confirmButton, returnButton, lessonTitle, lessonText);
+    	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, categoryLabel, category, confirmButton, returnButton, lessonTitle, lessonText, coachButton, brainstormButton);
 	}
 	
 	
