@@ -176,7 +176,7 @@ public class ControllerViewLesson {
 		LessonsLearned editedLesson = new LessonsLearned(author, title, text, category, curatorText);
 		
 		if (database.updateLesson(lesson.getLessonID(), editedLesson)) {
-			ViewViewLesson.saveAlert.setContentText("Changes changed successfully! Returning to Lessons Learned Home.");
+			ViewViewLesson.saveAlert.setContentText("Changes saved successfully! Returning to Lessons Learned Home.");
 			ViewViewLesson.saveAlert.showAndWait();
 			ViewLessonsHome.displayLessonsHome(ViewViewLesson.theStage, ViewViewLesson.theUser);
 		}
@@ -213,7 +213,7 @@ public class ControllerViewLesson {
 			
 			ViewViewLesson.lockTitleButton.setText("Unlock Title");
 			
-			ViewViewLesson.lockAlert.setContentText("Succesfully Locked the title/description.");
+			ViewViewLesson.lockAlert.setContentText("Successfully Locked the title.");
 			ViewViewLesson.lockAlert.showAndWait();
 			return;
 			}
@@ -226,7 +226,7 @@ public class ControllerViewLesson {
 				
 				ViewViewLesson.lockTitleButton.setText("Lock Title");
 				
-				ViewViewLesson.lockAlert.setContentText("Succesfully Unlocked the title/description.");
+				ViewViewLesson.lockAlert.setContentText("Successfully Unlocked the title.");
 				ViewViewLesson.lockAlert.showAndWait();
 				}
 		}
@@ -259,7 +259,7 @@ public class ControllerViewLesson {
 			
 			ViewViewLesson.lockDescriptionButton.setText("Unlock Description");
 			
-			ViewViewLesson.lockAlert.setContentText("Succesfully Locked the title/description.");
+			ViewViewLesson.lockAlert.setContentText("Succesfully Locked the description.");
 			ViewViewLesson.lockAlert.showAndWait();
 			 return;
 			}
@@ -272,7 +272,7 @@ public class ControllerViewLesson {
 				
 				ViewViewLesson.lockDescriptionButton.setText("Lock Description");
 				
-				ViewViewLesson.lockAlert.setContentText("Succesfully Unlocked the title/description.");
+				ViewViewLesson.lockAlert.setContentText("Succesfully Unlocked the description.");
 				ViewViewLesson.lockAlert.showAndWait();
 				}
 			

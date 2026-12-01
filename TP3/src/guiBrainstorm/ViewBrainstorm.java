@@ -51,7 +51,7 @@ public class ViewBrainstorm {
 	protected static ScrollPane chatScroll = new ScrollPane(chatContainer);
 	protected static TextArea inputText = new TextArea();
 	protected static Button sendButton = new Button("Send");
-	protected static Button extractButton = new Button("Create lessons");
+	protected static Button extractButton = new Button("Create Lessons");
 	protected static Button returnButton = new Button("Return to Create Lesson");
 	protected static Label statusLabel = new Label("");
 

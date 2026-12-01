@@ -620,7 +620,7 @@ public class Database {
 			 * Retrieves search terms by its associated lesson ID.
 			 *
 			 * @param id the unique ID of the lesson
-			 * @return the related search terms, or {@code null} if no search terms
+			 * @return the related search terms, an empty list if that lesson has no associated search terms, or {@code null} if the ID does not exist.
 			 *  has that ID or a database error occurs  
 			 */
 			

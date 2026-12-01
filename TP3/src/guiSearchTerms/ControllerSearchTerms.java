@@ -115,7 +115,7 @@ public class ControllerSearchTerms{
 		String selectedRow = ViewSearchTerms.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
 		
 		if (selectedRow == null) {
-			ViewSearchTerms.apiAlert.setContentText("You must select a row in order to delete.");
+			ViewSearchTerms.apiAlert.setContentText("You must select a search term in order to delete it.");
 			ViewSearchTerms.apiAlert.showAndWait();
 			return;
 		}
@@ -125,10 +125,10 @@ public class ControllerSearchTerms{
 					ViewSearchTerms.list.getItems().remove(selectedRow); // remove it from the list, so that it doesn't show in the UI:
 					
 					if (ViewSearchTerms.list.getItems().isEmpty()) {
-						ViewSearchTerms.message.setText("Please create search terms to view them");
+						ViewSearchTerms.message.setText("No search terms have been created yet.");
 					}
 					
-					ViewSearchTerms.apiAlert.setContentText("Lesson successfully deleted.");
+					ViewSearchTerms.apiAlert.setContentText("Search term successfully deleted.");
 					ViewSearchTerms.apiAlert.showAndWait();
 				}
 				else {

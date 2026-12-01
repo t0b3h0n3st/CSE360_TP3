@@ -301,7 +301,7 @@ public class ViewViewLesson {
     	saveAlert.setTitle("Save Lesson Edits");
     	saveAlert.setHeaderText("Save Result");
     	lockAlert.setTitle("Locking");
-    	lockAlert.setHeaderText("The title/dscription has been locked");
+    	lockAlert.setHeaderText("The title/description has been locked");
     	
 		// confirmation alert
 		saveConfirm.setTitle("Confirmation");
