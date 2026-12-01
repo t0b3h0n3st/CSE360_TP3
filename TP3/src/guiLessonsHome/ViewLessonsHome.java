@@ -82,8 +82,6 @@ public class ViewLessonsHome {
 	
 	protected static TextField searchFilter = new TextField();
 	
-	// AI tool ported from LessonShare: alternative search keywords for what was typed
-	protected static Button suggestKeywordsButton = new Button("AI Keyword Ideas");
 	   
 	
 	
@@ -223,7 +221,7 @@ public class ViewLessonsHome {
     	setupButtonUI(lockLessonButton, "Dialog", 18, 150, Pos.CENTER, 25, 120);
     	//TP3
     	setupButtonUI(searchTermsButton, "Dialog", 18, 150, Pos.CENTER, 575, 450);
-    	setupButtonUI(suggestKeywordsButton, "Dialog", 14, 215, Pos.CENTER, 575, 160);
+    	
         
     	
     	// bottom buttons: 
@@ -259,7 +257,7 @@ public class ViewLessonsHome {
     	setupTextWidget(searchFilter, 550, 120, "Arial", 18, 245, Pos.BASELINE_LEFT, true);
 	 
     	searchFilter.setOnAction((_) -> {ControllerLessonsHome.filterList(list);});
-    	suggestKeywordsButton.setOnAction((_) -> {ControllerLessonsHome.suggestKeywords(); });
+    	
         
     	
     	// LIST VIEW LISTENER:
@@ -270,7 +268,7 @@ public class ViewLessonsHome {
 
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
     	theRootPane.getChildren().addAll(topLabel, createButton, viewButton, lockLessonButton, deleteButton, 
-    			returnButton, userLabel, message, list, searchTermsButton, searchFilter, suggestKeywordsButton);
+    			returnButton, userLabel, message, list, searchTermsButton, searchFilter);
 	}
 	
 	/**
