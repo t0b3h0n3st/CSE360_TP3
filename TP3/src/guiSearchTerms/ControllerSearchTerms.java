@@ -10,12 +10,29 @@ import guiLessonsHome.SearchTerms;
 import guiLessonsHome.ViewLessonsHome;
 import javafx.stage.Stage;
 
+/**
+ * <p> Title: ControllerSearchTerms </p>
+ *
+ * <p> Description: The controller for the Search Terms page. It handles the creation, 
+ * adding, and deletion of the selected search term, and returning to the
+ * display lessons home page. Search terms are shown in the list</p>
+ *
+ * @author who do i put here?
+ * @version 2.0
+ * @see ViewSearchTerms
+ */
 
 public class ControllerSearchTerms{
 	private static Database database = applicationMain.FoundationsMain.database;
 	
 	
-	
+	/**
+	 * Creates the terms using groq AI. If there isn't a key then send an alert.
+	 * The output isn't sent immediately because the AI takes a bit to respond
+	 *
+	 * @param id the id of the current lesson.
+	 * @return a list of generated search terms, or null if generation fails
+	 */
 	protected static List<String> createTerms(int id) {
 		LessonsLearned lesson = database.getLessonByID(id); // get the Lesson to get the Title
 		List<String> keywords; //The search terms
@@ -53,6 +70,14 @@ public class ControllerSearchTerms{
 		
 	}
 	
+	/**
+	 * Adds a search term that is grabbed from the text field on the page.
+	 * If there is nothing then an error is shown. If there is, then the term
+	 * is added to the database and is shown in the list.
+	 *
+	 * @param id the id of the current lesson.
+	 */
+	
 	protected static void addTerm(int id) {
 		String text = ViewSearchTerms.addTerm.getText().trim();
 		
@@ -68,6 +93,14 @@ public class ControllerSearchTerms{
 			ViewSearchTerms.apiAlert.showAndWait();
 		}
 	}
+	
+	/**
+	 * Removes the search term selected by the user. If there is none selected, 
+	 * an error is shown.If there is, then the term is deleted from the database
+	 * and is no longer shown on the list.
+	 *
+	 * @param id the id of the current lesson.
+	 */
 	
 	protected static void removeTerm(int id) {
 		String selectedRow = ViewSearchTerms.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
@@ -95,11 +128,23 @@ public class ControllerSearchTerms{
 				}
 	}
 	
-	
+	/**
+	 * Navigates to the Lesson Home page.
+	 *
+	 * @param theStage the JavaFX stage on which to display the page
+	 * @param theUser the currently logged-in user
+	 */
 	protected static void goToLessonsHomeView(Stage theStage, User theUser) {
 		ViewLessonsHome.displayLessonsHome(theStage, theUser);
 	}
 	
+	/**
+	 * Navigates to the Search Terms page. Essentially working as a refresh.
+	 *
+	 * @param theStage the JavaFX stage on which to display the page
+	 * @param theUser the currently logged-in user
+	 * @param id the ID of the current lesson
+	 */
 	protected static void refresh(Stage theStage, User theUser, int id) {
 		ViewSearchTerms.displaySearchTerms(theStage, theUser, id);
 	}

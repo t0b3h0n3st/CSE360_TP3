@@ -10,7 +10,6 @@ import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
-
 /*******		
  * <p> Title: FoundationsMain Class </p>
  *
@@ -38,6 +37,10 @@ import javafx.scene.control.Alert.AlertType;
  * anything else can happen.  Doing this eliminates a common weakness of "hard coded credentials".
  * With that done, the admin can provide more details to the system (e.g., name and email address),
  * and then proceed to do other admin activities.</p>
+ * 
+ * <p>This application also supports AI-generated search terms through the
+ * Groq API. The API key is loaded from a local configuration file during
+ * application startup.</p>
  * 
  *  <p>If the database is not empty, the system brings up the standard login page and requires an 
  * an existing user to log in or a potential user to provide an invitation code to establish a new
@@ -93,7 +96,7 @@ public class FoundationsMain extends Application {
 	public static int activeHomePage = 0;		// Which role's home page is currently active?
 												// Role 0 is the admin role number
 	
-	//For TP3
+	/** Groq API key loaded from config.properties for AI-generated search terms. */
 	public static String llmApiKey = "";
 	
 	

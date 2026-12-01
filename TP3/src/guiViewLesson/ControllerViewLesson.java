@@ -1,9 +1,12 @@
 package guiViewLesson;
 
-import java.util.Optional;	
+import java.util.Optional;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 import database.Database;
 import entityClasses.LessonsLearned;
+import entityClasses.Category;
 import entityClasses.Category;
 import entityClasses.User;
 import guiCreateLesson.ModelCreateLesson;
@@ -26,6 +29,10 @@ import javafx.scene.control.ButtonType;
 public class ControllerViewLesson {
 	private static Database database = applicationMain.FoundationsMain.database;
 	
+	// Prevent multiple Groq requests from running at the same time.
+    private static boolean aiRequestInProgress = false;
+
+	
 	/**
 	 * Handles the Save Edits button. The edited title and text are validated; if either is
 	 * invalid, or if neither differs from the original, an alert is shown and nothing is
@@ -41,6 +48,82 @@ public class ControllerViewLesson {
 	 * [HARRISON] Merged Angel's perform curator save code into here. Just a single button.
 	 * Saving curator notes is optional.
 	   ----------------------------------------------------------------------------- */
+	
+	/**
+	 * Generates a refined suggestion for the current lesson text.
+	 * The curator can choose to apply the suggestion or cancel it.
+	 */
+	protected static void performAIRefine() {
+
+	    // Prevent multiple AI requests from running at the same time.
+	    if (aiRequestInProgress) {
+	        return;
+	    }
+
+	    String originalText = ViewViewLesson.lessonText.getText();
+
+	    // Do not continue if there is no lesson text.
+	    if (originalText == null || originalText.isBlank()) {
+	        ViewViewLesson.saveAlert.setContentText(
+	                "There is no lesson text to refine.");
+	        ViewViewLesson.saveAlert.showAndWait();
+	        return;
+	    }
+
+	    // Mark the AI request as running.
+	    aiRequestInProgress = true;
+
+	    // Run Groq in a background thread so the JavaFX UI does not freeze.
+	    Thread aiThread = new Thread(() -> {
+
+	        String suggestion =
+	                GroqService.refineLessonWithAI(originalText);
+
+	        // Return to the JavaFX Application Thread before updating the UI.
+	        javafx.application.Platform.runLater(() -> {
+
+	            // The request has finished.
+	            aiRequestInProgress = false;
+
+	            // Do not allow an API error to become lesson text.
+	            if (suggestion == null || suggestion.startsWith("ERROR:")) {
+	                ViewViewLesson.saveAlert.setContentText(
+	                        suggestion == null
+	                                ? "AI refinement failed."
+	                                : suggestion);
+	                ViewViewLesson.saveAlert.showAndWait();
+	                return;
+	            }
+
+	            // Create buttons for the suggestion window.
+	            ButtonType applyButton = new ButtonType("Apply");
+	            ButtonType cancelButton = new ButtonType("Cancel");
+
+	            Alert suggestionAlert = new Alert(
+	                    Alert.AlertType.CONFIRMATION,
+	                    suggestion,
+	                    applyButton,
+	                    cancelButton);
+
+	            suggestionAlert.setTitle("AI Refine Lesson");
+	            suggestionAlert.setHeaderText("AI Suggested Revision");
+
+	            Optional<ButtonType> result =
+	                    suggestionAlert.showAndWait();
+
+	            // Apply the suggestion only if the curator chooses Apply.
+	            if (result.isPresent()
+	                    && result.get() == applyButton) {
+
+	                ViewViewLesson.lessonText.setText(suggestion);
+	            }
+	        });
+	    });
+
+	    aiThread.setDaemon(true);
+	    aiThread.start();
+	}
+	
 	protected static void performSave(LessonsLearned lesson, User theUser) {
 		// read the text inputs:
 		String title = ViewViewLesson.titleText.getText().trim();

@@ -74,6 +74,8 @@ public class ViewViewLesson {
 	/** Opens attempt history without changing the lesson title or description. */
 	protected static Button experienceButton = new Button("Experience Information");
 	private static final Button statisticsButton = new Button("Experience Statistics");
+	protected static Button aiRefineButton = new Button("AI Refine Lesson");
+	
 	public static Button lockTitleButton = new Button("Lock Title");
 	public static Button lockDescriptionButton = new Button("Lock Description");
 	
@@ -84,6 +86,7 @@ public class ViewViewLesson {
 	protected static TextField titleText = new TextField();
 	protected static TextArea lessonText = new TextArea();
 	protected static TextArea curatorInfoText = new TextArea();
+	protected static TextArea aiSuggestionText = new TextArea();
 	
 	// ALERTS:
 	protected static Alert saveAlert = new Alert(AlertType.INFORMATION);
@@ -149,6 +152,8 @@ public class ViewViewLesson {
 			        lockTitleButton.setVisible(true);
 			        lockDescriptionButton.setVisible(true);
 			        
+			        aiRefineButton.setVisible(true);
+			        
 			        // every time the curator enters the page: it'll be editable for them (fixes bug where you log in as contributor first)
 			        titleText.setEditable(true);
 			        lessonText.setEditable(true);
@@ -166,6 +171,9 @@ public class ViewViewLesson {
 			    } else {
 			    	lockTitleButton.setVisible(false);
 			        lockDescriptionButton.setVisible(false);
+			        
+			        aiRefineButton.setVisible(false);
+			        
 	        	    curatorInfoLabel.setVisible(false);
 	        	    curatorInfoText.setVisible(false);
 	        	    
@@ -235,7 +243,7 @@ public class ViewViewLesson {
     	
     	// LABEL UI:
     	setupLabelUI(topLabel, "Arial", 28, width, Pos.CENTER, 0, 15);
-    	setupLabelUI(curatorInfoLabel, "Arial", 16, 300, Pos.CENTER_LEFT, 150, 400);
+    	setupLabelUI(curatorInfoLabel, "Arial", 16, 300, Pos.CENTER_LEFT, 150, 430);
     	setupLabelUI(titleLabel, "Arial", 18, 150, Pos.CENTER_RIGHT, 100, 62);
     	setupLabelUI(categoryLabel, "Arial", 18, 150, Pos.CENTER_RIGHT, 100, 102);
     	setupLabelUI(lessonsLabel, "Arial", 18, width, Pos.CENTER, 0, 150);
@@ -248,10 +256,24 @@ public class ViewViewLesson {
     	
     	// bottom buttons: 
     	setupButtonUI(returnButton, "Dialog", 18, 200, Pos.CENTER, 20, 540);
+
+		// huichang : 
 		setupButtonUI(experienceButton, "Dialog", 18, 250, Pos.CENTER, 20, 495);
 		setupButtonUI(statisticsButton, "Dialog", 18, 225, Pos.CENTER, 550, 100);
+
 		setupButtonUI(summaryButton, "Dialog", 16, 125, Pos.CENTER, 660, 150);
-    	
+
+
+
+    	setupButtonUI(saveButton, "Dialog", 18, 150, Pos.CENTER, 240, 550);
+    	setupButtonUI(lockTitleButton, "Dialog", 18, 150, Pos.CENTER, 440, 550);
+    	setupButtonUI(lockDescriptionButton, "Dialog", 18, 150, Pos.CENTER, 640, 550);
+
+		// angel : 
+    	setupButtonUI(aiRefineButton, "Dialog", 16, 180, Pos.CENTER, 550, 395);
+    	// setupButtonUI(saveCuratorInfoButton, "Dialog", 16, 180, Pos.CENTER, 670, 450);
+
+
        	// TEXT FIELD UI:
     	setupTextUI(titleText, "Arial", 16, 400, Pos.CENTER_LEFT, 280, 60, true);
     	
@@ -268,9 +290,9 @@ public class ViewViewLesson {
     	lessonText.setLayoutY(140);
     	curatorInfoText.setWrapText(true);
     	curatorInfoText.setPrefWidth(500);
-    	curatorInfoText.setPrefHeight(80);
+    	curatorInfoText.setPrefHeight(55);
     	curatorInfoText.setLayoutX(150);
-    	curatorInfoText.setLayoutY(430);
+    	curatorInfoText.setLayoutY(460);
     	
     	// ALERTS:
     	saveAlert.setTitle("Save Lesson Edits");
@@ -290,12 +312,15 @@ public class ViewViewLesson {
 		summaryButton.setOnAction((_) -> {ControllerViewLesson.requestSummary(); });
     	lockTitleButton.setOnAction((_) -> {ControllerViewLesson.performTitleLock(theLesson); }); // TP2
     	lockDescriptionButton.setOnAction((_) -> {ControllerViewLesson.performDescriptionLock(theLesson); }); // TP2
+    	aiRefineButton.setOnAction((_) -> {ControllerViewLesson.performAIRefine();});//TP3
     	// saveCuratorInfoButton.setOnAction((_) -> {ControllerViewLesson.performSaveCuratorInfo(theLesson);});
     	
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
 
     	theRootPane.getChildren().addAll(topLabel, titleLabel, lessonsLabel, titleText, lessonText, category, categoryLabel, curatorInfoLabel, 
-			curatorInfoText, saveButton, returnButton, lockTitleButton, lockDescriptionButton, experienceButton, statisticsButton, summaryButton);
+			curatorInfoText, saveButton, returnButton, lockTitleButton, lockDescriptionButton, experienceButton, statisticsButton, summaryButton, aiRefineButton);
+
+
 	}
 	
     // copy pasted again

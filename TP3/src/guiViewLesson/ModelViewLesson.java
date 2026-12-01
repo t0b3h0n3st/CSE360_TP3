@@ -97,4 +97,30 @@ public class ModelViewLesson {
 
 		return msg;
 	}
+	
+	/**
+	 * Creates a suggested refined version of the lesson text.
+	 * This method is a prototype for the AI refinement feature.
+	 *
+	 * @param originalText the original lesson text
+	 * @return a suggested refined version of the lesson text
+	 */
+	public static String generateRefinedSuggestion(String originalText) {
+
+	    if (originalText == null || originalText.isBlank()) {
+	        return "";
+	    }
+
+	    String refinedText = originalText.trim();
+
+	    // Prototype refinement: make sure the text ends with punctuation.
+	    if (!refinedText.endsWith(".") &&
+	        !refinedText.endsWith("!") &&
+	        !refinedText.endsWith("?")) {
+
+	        refinedText += ".";
+	    }
+
+	    return refinedText;
+	}
 }

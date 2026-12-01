@@ -140,6 +140,14 @@ public class ControllerLessonsHome {
 	}
 	
 	// [IVAN] TP2 Lock Lesson Function
+	/**
+	 * Toggles the lock status of the selected lesson. If the lesson is
+	 * currently unlocked, it becomes locked; if it is locked, it becomes
+	 * unlocked. The database and button text are updated to reflect the
+	 * current state.
+	 *
+	 * If no lesson is selected, an alert is displayed.
+	 */
 		protected static void performLessonLock() {
 			String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
 			
@@ -186,6 +194,15 @@ public class ControllerLessonsHome {
 			
 		}
 		
+		
+		/**
+		 * Updates the Lock Lesson button text based on the lock status of the
+		 * currently selected lesson.
+		 *
+		 * Displays "Unlock Lesson" when the selected lesson is locked and
+		 * "Lock Lesson" when the selected lesson is unlocked. If no lesson
+		 * is selected, the button defaults to "Lock Lesson".
+		 */
 		protected static void lockButtonStatus() {
 			String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
 			
@@ -227,11 +244,13 @@ public class ControllerLessonsHome {
 	}
 	
 	//THE FOLLOWING IS FOR TP3: 
-	/* -------
-	 * filterList() reads from text from searchFilter every time text is entered.
+	
+	/** 
+	 * reads from text from searchFilter every time text is entered.
 	 * If it is null or empty, just display all users.
 	 * If there's a keyword, filter it by whether it contains that keyword or SearchTerm.
-	   -------*/
+	 *  @param list the ListView containing the lessons to display
+	   */
 	protected static void filterList(ListView<String> list) {
 		LessonsLearnedCollection lessonsCollection; 
 		lessonsCollection = database.getAllLessons();
@@ -318,6 +337,15 @@ public class ControllerLessonsHome {
 	}
 	
 	
+	 /*
+	 * Opens the search terms of the selected lesson in the list on the search term Lesson page. 
+	 * If no row is selected, an alert is shown instead. The lesson ID is parsed from the selected row 
+	 * text and used to load the search terms from the database.
+	 *
+	 * @param theStage the JavaFX stage on which to display the page
+	 * @param theUser the currently logged-in user
+	 */
+
 	protected static void goToSearchTerms(Stage theStage, User theUser) {
 		String selectedRow = ViewLessonsHome.list.getSelectionModel().getSelectedItem(); // this line is what gets the selected row String.
 		
