@@ -153,6 +153,7 @@ public class ViewViewLesson {
 			        lockDescriptionButton.setVisible(true);
 			        
 			        aiRefineButton.setVisible(true);
+			        summaryButton.setVisible(false);
 			        
 			        // every time the curator enters the page: it'll be editable for them (fixes bug where you log in as contributor first)
 			        titleText.setEditable(true);
@@ -173,6 +174,7 @@ public class ViewViewLesson {
 			        lockDescriptionButton.setVisible(false);
 			        
 			        aiRefineButton.setVisible(false);
+			        summaryButton.setVisible(true);
 			        
 	        	    curatorInfoLabel.setVisible(false);
 	        	    curatorInfoText.setVisible(false);
@@ -217,6 +219,7 @@ public class ViewViewLesson {
 					lessonText.setEditable(false);  
 					experienceButton.setVisible(false); // viewers shouldnt see experience button probably(?)
 					saveButton.setVisible(false); // viewers should not see a save button, since they cannot edit anything.
+					summaryButton.setVisible(false);
 					
 					// dont allow the Viewer to change the Category combo box.
 					category.setMouseTransparent(true);
