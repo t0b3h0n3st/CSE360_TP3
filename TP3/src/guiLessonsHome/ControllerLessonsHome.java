@@ -255,8 +255,7 @@ public class ControllerLessonsHome {
 		LessonsLearnedCollection lessonsCollection; 
 		lessonsCollection = database.getAllLessons();
 		
-		
-		String filterKey = ViewLessonsHome.searchFilter.getText();
+		String filterKey = ViewLessonsHome.searchFilter.getText().toLowerCase();
 		if (filterKey == null || filterKey.isEmpty()) {
 			list.getItems().clear();
 			ViewLessonsHome.fillList(list, lessonsCollection.getLessons());
@@ -266,15 +265,18 @@ public class ControllerLessonsHome {
 		List<String> filtered = new ArrayList<String>(); // bugs when you use ListView and remove items, so better to use a arraylist.
 		
 		for (LessonsLearned lesson : lessonsCollection.getLessons()) {
-			boolean match = lesson.getLessonTitle().contains(filterKey);
-			System.out.println(match);
-
+			
+			// 1) seeing if the search filter matches the title : (ignore case)
+			String title = lesson.getLessonTitle().toLowerCase();
+			boolean match = title.contains(filterKey);
+			
+			// 2) compare filterKey with search terms.
 		    List<String> terms = database.getSearchTermsByID(lesson.getLessonID());
-		    System.out.println(terms);
+		    // DEBUGGING: System.out.println(terms);
 
 		    if (!match && terms != null) {
 		        for (String term : terms) {
-		            if (term.contains(filterKey)) {
+		            if (term.toLowerCase().contains(filterKey)) {
 		                match = true;
 		                break;
 		            }
@@ -285,7 +287,7 @@ public class ControllerLessonsHome {
 		    	filtered.add(lesson.getLessonTitle() + " / " + lesson.getCategory() + " / by " 
 		    			+lesson.getAuthor() + " (ID: " + lesson.getLessonID() + ")");
 		    }
-		    System.out.println(match);
+		    // System.out.println(match);
 		}
 		
 		list.getItems().setAll(filtered);

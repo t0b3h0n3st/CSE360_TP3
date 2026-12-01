@@ -147,6 +147,7 @@ public class ViewLessonsHome {
 			createButton.setVisible(false);
 			lockLessonButton.setVisible(false);
 			deleteButton.setVisible(false);
+			searchTermsButton.setVisible(false);
 			
 			// IF VIEWER : RETRIEVE ALL LESSONS, regardless of author name.
 			lessonsCollection = theDatabase.getAllLessons();

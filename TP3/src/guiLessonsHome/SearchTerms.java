@@ -31,8 +31,8 @@ public class SearchTerms{
 	            applicationMain.FoundationsMain.llmApiKey;
 	
 	private static final String SYSTEM_PROMPT =
-	        "Generate exactly 10 search keywords or short phrases "
-	        + "related to the lesson. "
+	        "Generate exactly 10 search keywords that are either one word long or a phrase."
+	        + "ensure these search terms are related to the lesson's text and title which I have provided. "
 	        + "Include synonyms and related concepts. "
 	        + "Return ONLY a JSON array.";
 
@@ -45,8 +45,8 @@ public class SearchTerms{
 	 * @throws Exception if an error occurs while communicating with the API
 	 *         or processing the response
 	 */
-	    public List<String> generateTerms( String title) throws Exception {
-	        String prompt = "Lesson Title: " + title;
+	    public List<String> generateTerms(String title, String lessonText) throws Exception {
+	        String prompt = "Lesson Title: " + title + ". Lesson Text: " + lessonText;
 
 
 	        String response = callAI(prompt);

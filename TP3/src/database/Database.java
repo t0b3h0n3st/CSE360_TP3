@@ -596,6 +596,24 @@ public class Database {
 		            return false; // database failure/external issues.
 		        }
 			}
+			
+			/** 
+			 * Deletes all search terms associated with that lesson.
+			 * @param lessonID
+			 * @return
+			 */
+			public boolean deleteAllTerms(int lessonID) {
+			    String query = "DELETE FROM relatedSearchTerms WHERE lessonID = ?";
+
+			    try (PreparedStatement pstmt = connection.prepareStatement(query)) {
+			        pstmt.setInt(1, lessonID);
+			        pstmt.executeUpdate();
+			        return true;
+			    } catch (SQLException e) {
+			        e.printStackTrace();
+			        return false;
+			    }
+			}
 		  
 			
 		  /**
@@ -623,7 +641,7 @@ public class Database {
 					}
 
 					if (searchTerms.isEmpty()) {
-					    return null;
+					    return searchTerms;
 					}
 				}
 				catch (SQLException e) {

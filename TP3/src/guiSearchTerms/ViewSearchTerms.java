@@ -58,8 +58,8 @@ public class ViewSearchTerms{
 		protected static Button addButton = new Button("Add term");
 		protected static Button deleteButton = new Button("Delete term");
 		protected static Button createButton = new Button("Create Terms");
-		protected static Button confirmButton = new Button("Confirm");
-		protected static Button refreshButton = new Button("Refresh Page");
+		protected static Button confirmButton = new Button("Return to Lessons Home");
+		protected static Button clearButton = new Button("Clear All Terms");
 		
 		
 		protected static int lessonID = 0;
@@ -97,7 +97,7 @@ public class ViewSearchTerms{
 		
 		if(searchTerms != null) {
 			fillList(list, searchTerms);
-			createButton.setVisible(false);
+			// createButton.setVisible(false);
 		} else {
 			createButton.setVisible(true);
 		}
@@ -126,7 +126,7 @@ public class ViewSearchTerms{
     	setupButtonUI(addButton, "Dialog", 18, 150, Pos.CENTER, 200, 120);
     	setupButtonUI(deleteButton, "Dialog", 18, 150, Pos.CENTER, 375, 120);
     	setupButtonUI(confirmButton, "Dialog", 18, 150, Pos.CENTER, 550, 120);
-    	setupButtonUI(refreshButton, "Dialog", 18, 150, Pos.CENTER, 600, 60);
+    	setupButtonUI(clearButton, "Dialog", 18, 150, Pos.CENTER, 600, 60);
 		
     	// SETUP THE LIST:
     	list.setPrefWidth(400);
@@ -140,11 +140,11 @@ public class ViewSearchTerms{
     	createButton.setOnAction((_) -> {ControllerSearchTerms.createTerms(lessonID);}); // CREATE BUTTON:
     	deleteButton.setOnAction((_) -> {ControllerSearchTerms.removeTerm(lessonID);}); // VIEW BUTTON:
     	confirmButton.setOnAction((_) -> {ControllerSearchTerms.goToLessonsHomeView(theStage, theUser);}); // DELETE BUTTON:
-    	refreshButton.setOnAction((_) -> {ControllerSearchTerms.refresh(theStage, theUser, lessonID);}); // DELETE BUTTON:
+    	clearButton.setOnAction((_) -> {ControllerSearchTerms.clearList(lessonID);}); // DELETE BUTTON:
     	
     	
     	// ADD ALL THE UI COMPONENTS TO THE SCENE:
-    	theRootPane.getChildren().addAll(topLabel, addButton, deleteButton, createButton, confirmButton, refreshButton,
+    	theRootPane.getChildren().addAll(topLabel, addButton, deleteButton, createButton, confirmButton, clearButton,
     			list,
     			message, addTerm);
 	}
